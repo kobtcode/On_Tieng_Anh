@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập KTCK1 Tiếng Anh 11 - Unit 1–5 (Global Success)</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .option-card {
+      transition: all 0.18s ease;
+    }
+    .option-card:hover:not(.disabled) {
+      border-color: #6366f1;
+      background-color: #eef2ff;
+    }
+    .passage-box {
+      white-space: pre-line;
+      line-height: 1.75;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 sm:py-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-1">
+            <span>Tiếng Anh 11 – Global Success</span>
+            <span>•</span>
+            <span>Đề cương KTCK1</span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-slate-900">
+            Luyện Tập Trắc Nghiệm & Rewrite (Unit 1–5)
+          </h1>
+        </div>
+        <div class="flex items-center gap-2 self-start sm:self-center">
+          <button id="openSettingsBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 transition shadow-sm">
+            <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Cài đặt AI
+          </button>
+          <button id="resetUnitBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs sm:text-sm font-medium text-rose-700 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            Làm lại Unit
+          </button>
+        </div>
+      </div>
+
+      <!-- Unit Selector Tabs -->
+      <div class="flex flex-wrap gap-2 mt-3" id="unitTabs">
+        <button data-unit="1" class="unit-tab px-4 py-2 rounded-xl text-sm font-semibold transition border"></button>
+        <button data-unit="2" class="unit-tab px-4 py-2 rounded-xl text-sm font-semibold transition border"></button>
+        <button data-unit="3" class="unit-tab px-4 py-2 rounded-xl text-sm font-semibold transition border"></button>
+        <button data-unit="4" class="unit-tab px-4 py-2 rounded-xl text-sm font-semibold transition border"></button>
+        <button data-unit="5" class="unit-tab px-4 py-2 rounded-xl text-sm font-semibold transition border"></button>
+      </div>
+
+      <!-- Live Score & Progress Bar -->
+      <div class="mt-3 pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+        <div class="flex items-center gap-3 text-xs sm:text-sm font-medium text-slate-700 shrink-0">
+          <span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg border border-emerald-200">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Đúng: <strong id="scoreCorrect">0</strong>/<span id="scoreChecked">0</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">
+            Tiến độ: <strong id="progressText">0/45</strong>
+          </span>
+        </div>
+        <div class="flex-1 h-2.5 bg-slate-200 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+    <!-- Section Filter Pills -->
+    <div class="flex flex-wrap gap-2 mb-6" id="sectionNav"></div>
+
+    <!-- Quiz Container -->
+    <div id="quizContainer" class="space-y-8"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-5 text-center text-xs text-slate-500">
+    Nội dung trích xuất chính xác từ tài liệu <strong>Tổng hợp đề cương KTCK1 - L11 -2627.docx</strong> • Tích hợp chấm điểm Rewrite bằng Gemini AI.
+  </footer>
+
+  <!-- Custom Modal (No alert/confirm) -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 fade-in">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-lg font-bold text-slate-900">Cài đặt AI Chấm Điểm (Gemini API)</h3>
+        <button id="closeSettingsBtn" type="button" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="text-sm text-slate-600 mb-4">
+        Mặc định ứng dụng sử dụng <strong>Gemini API</strong> do môi trường cung cấp để chấm bài viết lại câu. Nếu bạn chạy file HTML này ở ngoài (trình duyệt riêng), hãy dán Gemini API Key của bạn vào bên dưới (hoặc để trống để dùng chế độ so sánh thông minh offline).
+      </p>
+      <label class="block text-xs font-semibold text-slate-700 mb-1">Gemini API Key (tùy chọn)</label>
+      <input id="apiKeyInput" type="password" placeholder="AIza..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-4" />
+      <div class="flex items-center justify-end gap-2">
+        <button id="clearApiKeyBtn" type="button" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">Xóa Key</button>
+        <button id="saveApiKeyBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm">Lưu cài đặt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast / Confirm Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 fade-in">
+      <h3 class="text-base font-bold text-slate-900 mb-2">Xác nhận làm lại</h3>
+      <p id="confirmMessage" class="text-sm text-slate-600 mb-5">Bạn có chắc muốn xóa toàn bộ đáp án đã chọn ở Unit này không?</p>
+      <div class="flex justify-end gap-2">
+        <button id="cancelConfirmBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">Hủy</button>
+        <button id="acceptConfirmBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // FULL QUIZ DATA EXTRACTED VERBATIM FROM "Tổng hợp đề cương KTCK1 - L11 -2627.docx"
+    // =========================================================================
+    const QUIZ_DATA = {
+      1: {
+        title: "UNIT 1: A LONG AND HEALTHY LIFE",
+        shortTitle: "Unit 1: A Long and Healthy Life",
+        teacher: "Giáo viên soạn: Thầy Trần Minh Trung | Phản biện: Thầy Bùi Công Danh",
+        part1: [
+          { num: 1, q: "The doctor will ______ the patient thoroughly to find out the cause of the symptoms.", opts: { A: "spread", B: "examine", C: "suffer", D: "cure" }, ans: "B" },
+          { num: 2, q: "Advances in medical science have greatly increased average life ______ in many countries.", opts: { A: "expectancy", B: "expectation", C: "expect", D: "expectant" }, ans: "A" },
+          { num: 3, q: "To achieve a long and healthy life, it is important to ______ attention to your diet.", opts: { A: "take", B: "put", C: "pay", D: "make" }, ans: "C" },
+          { num: 4, q: "Electronic devices such as smartphones and laptops ______ blue light, which can disturb your sleep.", opts: { A: "give off", B: "take in", C: "use up", D: "get over" }, ans: "A" },
+          { num: 5, q: "Using fresh and clean ingredients is essential to avoid food ______ and stay healthy.", opts: { A: "poisonously", B: "poisonous", C: "poison", D: "poisoning" }, ans: "D" },
+          { num: 6, q: "People who ______ from high levels of stress are more likely to face mental health issues.", opts: { A: "prevent", B: "suffer", C: "expect", D: "deny" }, ans: "B" },
+          { num: 7, q: "A balanced diet rich in essential ______ is the key to maintaining good physical health.", opts: { A: "labels", B: "tools", C: "nutrients", D: "organisms" }, ans: "C" },
+          { num: 8, q: "Washing your hands regularly is one of the best ways to protect yourself from harmful ______.", opts: { A: "strengths", B: "abilities", C: "virus", D: "germs" }, ans: "D" },
+          { num: 9, q: "In 2018, the government ______ a national campaign to encourage citizens to live more healthily.", opts: { A: "launched", B: "has launched", C: "had launched", D: "launches" }, ans: "A" },
+          { num: 10, q: "She ______ a wide variety of fresh fruits and vegetables in her daily diet for five years.", opts: { A: "includes", B: "has included", C: "will include", D: "had included" }, ans: "B" },
+          { num: 11, q: "In recent years, many young people ______ smoking to protect their lungs and overall fitness.", opts: { A: "stopped", B: "stop", C: "have stopped", D: "had stopped" }, ans: "C" },
+          { num: 12, q: "Since the 1970s, average cholesterol levels ______ due to the growing consumption of fast food.", opts: { A: "increased", B: "are increasing", C: "have increased", D: "increase" }, ans: "C" },
+          { num: 13, q: "Before the pandemic, half of all office workers in the city ______ out at least once a week.", opts: { A: "eat", B: "ate", C: "have eaten", D: "are eating" }, ans: "B" },
+          { num: 14, q: "Since the fitness club ______ last year, many students ______ much more active and energetic.", opts: { A: "opened / have been", B: "opens / are", C: "has opened / were", D: "opened / were" }, ans: "A" },
+          { num: 15, q: "Peter has played football with his neighborhood team ______ he was eight years old.", opts: { A: "for", B: "so", C: "since", D: "because" }, ans: "C" }
+        ],
+        part2: [
+          {
+            title: "Advertisement / Leaflet 1",
+            heading: "DISCOVER YOUR NEW FITNESS SPOT AT GREEN MEADOW PARK!\nGrand Opening: 20 December 2026 | 7:00 AM – 10:00 PM | 123 Elm Street",
+            text: "We are excited (16) ______ the grand opening of our new community park for everyone to enjoy!\n• Outdoor fitness zone with modern (17) ______ and 5 km running paths.\n• Free morning yoga sessions led by certified instructors.\n(18) ______ your family and friends to enjoy a day full of fun, energy, and fitness!",
+            questions: [
+              { num: 16, q: "Choose the option that best fits blank (16):", opts: { A: "announce", B: "to announce", C: "announcing", D: "announces" }, ans: "B" },
+              { num: 17, q: "Choose the option that best fits blank (17):", opts: { A: "equipment", B: "tool", C: "gadget", D: "advice" }, ans: "A" },
+              { num: 18, q: "Choose the option that best fits blank (18):", opts: { A: "Take", B: "Lift", C: "Bring", D: "Put" }, ans: "C" }
+            ]
+          },
+          {
+            title: "Advertisement / Leaflet 2",
+            heading: "FIND YOUR INNER PEACE: JOIN OUR MEDITATION COURSE!\nFive-Week Course | Special 10% Discount for New Learners",
+            text: "Looking to reduce stress, improve focus, and boost your well-being? Over five weeks, you will:\n• Learn simple breathing techniques to calm your mind and body.\n• Build a (19) ______ practice that fits smoothly into your daily routine.\nJoin us now and take your first step toward a (20) ______ and peaceful life. Call 0123-456-789 to (21) ______ your spot today!",
+            questions: [
+              { num: 19, q: "Choose the option that best fits blank (19):", opts: { A: "negative", B: "rare", C: "regular", D: "annual" }, ans: "C" },
+              { num: 20, q: "Choose the option that best fits blank (20):", opts: { A: "busy", B: "hard-working", C: "frustrated", D: "balanced" }, ans: "D" },
+              { num: 21, q: "Choose the option that best fits blank (21):", opts: { A: "reserve", B: "cancel", C: "miss", D: "postpone" }, ans: "A" }
+            ]
+          },
+          {
+            title: "Advertisement / Leaflet 3",
+            heading: "ACHIEVE YOUR HEALTH GOALS AT WELLNESS HUB!\nTwelve-Week Health Improvement Programme | www.wellnesshub.com",
+            text: "Are you ready to (22) ______ your health and energy? Our twelve-week programme offers practical activities to help you build a healthier lifestyle:\n• Personalised workout plans and weekly meal planning.\n• Direct access (23) ______ experienced, certified health coaches.\nWhether you are a beginner or a (24) ______ enthusiast, our supportive team is ready to help!",
+            questions: [
+              { num: 22, q: "Choose the option that best fits blank (22):", opts: { A: "explain", B: "avoid", C: "begin", D: "boost" }, ans: "D" },
+              { num: 23, q: "Choose the option that best fits blank (23):", opts: { A: "in", B: "at", C: "from", D: "to" }, ans: "D" },
+              { num: 24, q: "Choose the option that best fits blank (24):", opts: { A: "fitness", B: "architecture", C: "creativity", D: "technology" }, ans: "A" }
+            ]
+          }
+        ],
+        part3: [
+          { num: 25, q: "a. Ben: I believe regular exercise is the key because it keeps both the body and mind strong.\nb. Anna: I agree. I should start doing it more often.\nc. Anna: What habit do you think is most important for a long and healthy life?", opts: { A: "a-c-b", B: "c-b-a", C: "c-a-b", D: "b-a-c" }, ans: "C" },
+          { num: 26, q: "a. Liam: That’s a good idea. I should follow that routine too.\nb. Mia: I always try to eat clean meals and drink enough water during the day.\nc. Liam: How do you stay healthy even when you’re busy?", opts: { A: "b-a-c", B: "c-b-a", C: "a-b-c", D: "c-a-b" }, ans: "B" },
+          { num: 27, q: "a. Anna: I think I should start doing that too.\nb. Mark: Definitely! I feel stronger and have more energy now.\nc. Anna: What do you usually do to stay healthy?\nd. Mark: I try to exercise every day and eat more vegetables.\ne. Anna: That sounds good! Has it helped you feel better?", opts: { A: "c-d-e-b-a", B: "c-e-d-b-a", C: "e-c-d-a-b", D: "d-c-e-a-b" }, ans: "A" },
+          { num: 28, q: "a. Mia: You should try going to bed earlier and avoiding screens at night.\nb. Liam: Do you think sleeping well can help people live longer?\nc. Liam: Thanks! I’ll try that tonight.\nd. Mia: Yes, of course. Good sleep helps your body recover.\ne. Liam: Really? I’ve been sleeping poorly these days.", opts: { A: "e-d-b-a-c", B: "d-b-a-e-c", C: "b-e-d-a-c", D: "b-d-e-a-c" }, ans: "D" },
+          { num: 29, q: "a. Liam: Do you take regular breaks or use a blue light filter?\nb. Emma: I have been getting headaches after studying on my screen for hours lately.\nc. Emma: Not really. I usually keep working until late at night.\nd. Liam: You should cut down on screen time and try a short exercise session on a treadmill.\ne. Emma: That makes sense. I will try to change my study routine.", opts: { A: "b-a-c-d-e", B: "c-a-b-d-e", C: "e-d-b-a-c", D: "b-d-e-a-c" }, ans: "A" },
+          { num: 30, q: "Dear Mike,\na. As a result, I feel more energetic and focus better in class.\nb. Besides improving my diet, I have started exercising after school.\nc. I hope you’re doing well! I’ve recently changed my routine because I used to skip breakfast and sit at my computer all day.\nd. These positive changes have helped me realise how vital a healthy lifestyle is.\ne. First, I now eat nutritious meals regularly to improve my diet.\nPlease share some of your healthy habits with me, too!\nBest wishes,\nAnna", opts: { A: "c-b-e-a-d", B: "c-e-b-a-d", C: "e-c-b-d-a", D: "c-e-a-d-b" }, ans: "B" },
+          { num: 31, q: "Dear Alex,\na. Furthermore, strong social connections greatly support our emotional well-being.\nb. I hope you’re in good health! Lately, I’ve been thinking about how to live a long and healthy life.\nc. Regular check-ups are also vital for detecting health issues early.\nd. Firstly, a balanced diet and regular exercise form the foundation of physical health.\ne. Finally, finding joy and purpose brings lasting happiness. I hope these thoughts inspire you!\nBest wishes,\nSam", opts: { A: "a-b-e-c-d", B: "b-d-c-a-e", C: "d-b-a-e-c", D: "c-d-a-b-e" }, ans: "B" },
+          { num: 32, q: "Dear Emma,\na. For instance, he has given up fast food and started doing morning squats.\nb. Since that scare, he has completely changed his habits to boost his fitness.\nc. He suffered a sudden heart problem due to his poor diet and lack of exercise.\nd. As a result, his muscle strength has improved, and he looks much more energetic. Let’s catch up soon!\ne. Thanks for your message! You won’t believe how much my grandfather has changed since falling ill a few months ago.\nBest,\nAnna", opts: { A: "e-b-a-c-d", B: "e-c-a-b-d", C: "c-e-b-a-d", D: "e-c-b-a-d" }, ans: "D" },
+          { num: 33, q: "a. In addition, avoiding smoking and limiting alcohol consumption are crucial for lung and liver health.\nb. Overall, adopting these habits can lead to a significantly improved quality of life.\nc. First of all, drinking plenty of water is vital for maintaining proper hydration and bodily functions.\nd. Furthermore, regular medical check-ups can catch potential health issues early on.\ne. Living a healthy lifestyle involves multiple factors that contribute to physical and mental well-being.", opts: { A: "e-c-a-d-b", B: "c-e-a-d-b", C: "e-d-c-a-b", D: "a-e-c-d-b" }, ans: "A" },
+          { num: 34, q: "a. Moreover, staying hydrated by drinking plenty of water aids in digestion and nutrient absorption.\nb. To begin with, a balanced diet rich in fruits, vegetables, and whole grains provides essential nutrients and energy.\nc. Adopting these habits can lead to a healthier, more vibrant life.\nd. Finally, regular physical activity strengthens the heart, muscles, and bones, while also improving mood and mental clarity.\ne. Living a healthy life involves several key practices that promote overall well-being.", opts: { A: "e-b-d-a-c", B: "e-d-b-a-c", C: "b-e-d-a-c", D: "e-b-a-d-c" }, ans: "D" },
+          { num: 35, q: "a. Therefore, maintaining a healthy lifestyle is essential for long-term physical and mental well-being, especially for students and workers.\nb. A balanced diet and good sleep play an important role in preventing many common diseases.\nc. Together, these habits also help the body fight bacteria and viruses more effectively, lowering illness rates and preventing serious health problems.\nd. When people avoid junk food and keep a regular sleep routine, their immune system becomes stronger and their stress levels decrease.\ne. For example, eating nutritious meals rich in vitamins and minerals can reduce the risk of infection and support immunity.", opts: { A: "c-a-b-d-e", B: "b-d-e-c-a", C: "a-b-e-d-c", D: "d-b-c-a-e" }, ans: "B" }
+        ],
+        part4: [
+          {
+            title: "Text Completion 1",
+            heading: "SIMPLE HABITS FOR A LONG AND HEALTHY LIFE",
+            text: "Living a long and healthy life depends on making steady, positive choices every single day. First, maintaining a balanced diet (36) ______ to keep the body strong and active. Eating fresh fruits, vegetables, whole grains, and lean proteins helps support daily energy and prevent many common illnesses. Second, regular physical activities such as walking, swimming, or cycling strengthen the heart and muscles.\n\nGetting enough quality sleep is equally vital for physical and mental recovery. (37) ______, students can concentrate better in class and stay energetic throughout the day. Managing daily stress through light yoga, meditation, or deep breathing also supports emotional balance. Preventive healthcare, (38) ______, plays another key role because early detection often leads to simpler and far more effective medical treatment.\n\nFinally, avoiding harmful habits like smoking and drinking sugary drinks protects the lungs and heart over the long term; (39) ______ for busy people. People should therefore make small, gradual changes to their daily routines (40) ______.\n(Adapted from https://dpuhospital.com)",
+            questions: [
+              { num: 36, q: "Blank (36):", opts: { A: "providing the body with essential daily nutrients", B: "is essential for providing key daily nutrients", C: "it is essential for providing daily nutrients", D: "are essential for providing key daily nutrients" }, ans: "B" },
+              { num: 37, q: "Blank (37):", opts: { A: "Sleeping seven to eight hours every night", B: "Slept seven to eight hours every night", C: "Their bodies sleep eight hours every night", D: "Because sleeping eight hours every single night" }, ans: "A" },
+              { num: 38, q: "Blank (38):", opts: { A: "involved regular check-ups and health tests", B: "which involving regular medical health check-ups", C: "involving regular check-ups and health tests", D: "it involves regular check-ups and tests" }, ans: "C" },
+              { num: 39, q: "Blank (39):", opts: { A: "therefore, keeping these habits consistently is rarely challenging", B: "moreover, these habits consistently remain far from challenging", C: "instead, keeping these habits consistently feels quite effortless", D: "however, keeping these habits consistently remains quite challenging" }, ans: "D" },
+              { num: 40, q: "Blank (40):", opts: { A: "so that they can keep them easily", B: "despite they can easily keep them up", C: "they can easily keep them for good", D: "keeping them easily so that they can" }, ans: "A" }
+            ]
+          },
+          {
+            title: "Text Completion 2",
+            heading: "TEENAGERS’ EATING HABITS AND ENERGY LEVELS",
+            text: "A recent national health survey highlights worrying trends in modern teenagers’ daily eating habits and physical fitness. The survey (41) ______, collecting detailed answers from high school learners and first-year university students across the country. Its main goal was to study the link between daily nutrition and afternoon energy levels. Processed snacks (42) ______ often left young students feeling tired and unfocused when afternoon classes began.\n\nIn contrast, older students who ate balanced meals and exercised regularly reported higher energy and better classroom concentration. Those with unhealthy daily routines also tended to stay up late using smartphones and tablets, which negatively affected their sleep quality. (43) ______, many students still kept using their screens late at night. This clear finding shows that understanding health risks alone is rarely enough to encourage lasting changes.\n\nOverall, the research underlines the urgent need for practical health education at school. (44) ______, fitness trainers can design suitable workout programmes for students. These routines help teenagers cut stress, build strength, and (45) ______.\n(Adapted from Tiếng Anh 11 Global Success, Unit 1 – Reading)",
+            questions: [
+              { num: 41, q: "Blank (41):", opts: { A: "conducting carefully over several school months", B: "which was conducted over several months", C: "was conducted over several school months", D: "it was conducted over several school months" }, ans: "C" },
+              { num: 42, q: "Blank (42):", opts: { A: "filled with extra sugar and unhealthy fats", B: "filling with extra sugar and unhealthy fats", C: "were filled with extra sugar and fats", D: "which filling with extra sugar and fats" }, ans: "A" },
+              { num: 43, q: "Blank (43):", opts: { A: "Because they were unaware of these health risks", B: "Although they were aware of these health risks", C: "Since these health risks made them fully aware", D: "Unless they were fully aware of health risks" }, ans: "B" },
+              { num: 44, q: "Blank (44):", opts: { A: "Guiding by these useful survey results", B: "These useful survey results guide them", C: "Because guided by these useful survey results", D: "Guided by these useful survey results" }, ans: "D" },
+              { num: 45, q: "Blank (45):", opts: { A: "improving their long-term physical fitness", B: "they improve their physical fitness", C: "improve their long-term physical fitness", D: "to improving their long-term fitness" }, ans: "C" }
+            ]
+          }
+        ],
+        part5: [
+          { num: 46, original: "He gave up playing basketball 3 years ago. (FOR)", starter: "He has not", key: "He has not played basketball for 3 years. (hoặc: He hasn’t played basketball for 3 years.)" },
+          { num: 47, original: "We need to reduce the amount of fast food if we don’t want to get heart disease in the future. (CUT)", starter: "We need to", key: "We need to cut down on the amount of fast food if we don’t want to get heart disease in the future." },
+          { num: 48, original: "He has followed a regular exercise routine for five years. (STARTED)", starter: "He started", key: "He started following (hoặc: started to follow) a regular exercise routine five years ago." },
+          { num: 49, original: "I have never taken part in a yoga class before. (TIME)", starter: "This is", key: "This is the first time I have taken part in a yoga class." },
+          { num: 50, original: "People began working on the community health project five years ago. (FOR)", starter: "People have", key: "People have worked (hoặc: have been working) on the community health project for five years." }
+        ]
+      },
+      2: {
+        title: "UNIT 2: THE GENERATION GAP",
+        shortTitle: "Unit 2: The Generation Gap",
+        teacher: "Giáo viên soạn: Thầy Bùi Công Danh | Phản biện: Thầy Nguyễn Minh Trí",
+        part1: [
+          { num: 1, q: "It is difficult to avoid daily ______ when several generations live together under one roof.", opts: { A: "arguments", B: "views", C: "attitudes", D: "characteristics" }, ans: "A" },
+          { num: 2, q: "Gen Zers are called ______ because they grew up surrounded by smartphones and the Internet.", opts: { A: "common characteristics", B: "Millennials", C: "generational conflicts", D: "digital natives" }, ans: "D" },
+          { num: 3, q: "We should respect the ______ that have been passed down from previous generations.", opts: { A: "family conflicts", B: "generational differences", C: "cultural values", D: "common behaviours" }, ans: "C" },
+          { num: 4, q: "Shared hobbies and family games can help bridge the ______ between parents and teenagers.", opts: { A: "nuclear family", B: "extended family", C: "common behaviour", D: "generation gap" }, ans: "D" },
+          { num: 5, q: "Older generations can cope well with hardships because they have ______ many changes in life.", opts: { A: "experienced", B: "refused", C: "looked for", D: "influenced" }, ans: "A" },
+          { num: 6, q: "My little brother always asks interesting questions and is ______ to find out all the answers.", opts: { A: "strange", B: "curious", C: "experienced", D: "responsible" }, ans: "B" },
+          { num: 7, q: "Gen Zers are very ______ as they are always experimenting and coming up with fresh ideas.", opts: { A: "experienced", B: "curious", C: "creative", D: "traditional" }, ans: "C" },
+          { num: 8, q: "Some Asian parents still expect their children to follow ______ their footsteps when choosing careers.", opts: { A: "at", B: "to", C: "on", D: "in" }, ans: "D" },
+          { num: 9, q: "My mother wanted to become a dancer, but she ______ follow in her parents’ footsteps and study medicine.", opts: { A: "had to", B: "must", C: "shouldn’t", D: "has to" }, ans: "A" },
+          { num: 10, q: "In my opinion, parents ______ be more patient and tolerant of their children’s hobbies.", opts: { A: "should", B: "mustn’t", C: "have to", D: "don’t have to" }, ans: "A" },
+          { num: 11, q: "My parents are very open to different views, so I ______ agree with all of their opinions.", opts: { A: "have to", B: "must", C: "don’t have to", D: "mustn’t" }, ans: "C" },
+          { num: 12, q: "I think parents ______ limit young children’s screen time to protect their eyesight.", opts: { A: "mustn’t", B: "don’t have to", C: "shouldn’t", D: "should" }, ans: "D" },
+          { num: 13, q: "According to our family rule, children ______ use smartphones during dinner under any circumstances.", opts: { A: "don’t have to", B: "mustn’t", C: "must", D: "should" }, ans: "B" },
+          { num: 14, q: "Teenagers are often very sensitive; therefore, adults ______ speak rudely to them during arguments.", opts: { A: "should", B: "shouldn’t", C: "must", D: "don’t have to" }, ans: "B" },
+          { num: 15, q: "Because her grandparents are quite strict, she ______ dress conservatively at family gatherings.", opts: { A: "shouldn’t", B: "doesn’t have to", C: "ought not to", D: "has to" }, ans: "D" }
+        ],
+        part2: [
+          {
+            title: "Advertisement / Leaflet 1",
+            heading: "GENERATION CONNECT PROGRAMME LAUNCH\nYouth Support Office | Open to All Parents and Teenagers",
+            text: "Attention all parents and teenagers! We are (16) ______ to announce the launch of our new community programme, “Generation Connect”.\nThis programme aims to bridge the generation gap through workshops that encourage both parents (17) ______ teenagers to understand each other’s viewpoints.\nWe look forward to your active (18) ______ and support! For details, contact the Youth Support Office (0123-456-789).",
+            questions: [
+              { num: 16, q: "Choose the option that best fits blank (16):", opts: { A: "disappointed", B: "confused", C: "excited", D: "surprised" }, ans: "C" },
+              { num: 17, q: "Choose the option that best fits blank (17):", opts: { A: "but", B: "and", C: "so", D: "for" }, ans: "B" },
+              { num: 18, q: "Choose the option that best fits blank (18):", opts: { A: "participate", B: "participant", C: "participating", D: "participation" }, ans: "D" }
+            ]
+          },
+          {
+            title: "Advertisement / Leaflet 2",
+            heading: "BRIDGING THE GAP: FAMILY SUMMER CAMP\nWeekends, July 1 – August 15 | 9:00 AM – 4:00 PM",
+            text: "Do conversations at home often turn into arguments over screen time or career choices? Join our Family Summer Camp for an engaging and (19) ______ experience!\nOur camp provides (20) ______ safe and open space where parents, teens, and grandparents can cook, share stories, and listen without judgment.\nAll sessions are guided by experienced counsellors, (21) ______ specialise in helping families resolve everyday conflicts. Register at www.bridgingthegapcamp.com!",
+            questions: [
+              { num: 19, q: "Choose the option that best fits blank (19):", opts: { A: "educational", B: "funny", C: "terrible", D: "boring" }, ans: "A" },
+              { num: 20, q: "Choose the option that best fits blank (20):", opts: { A: "a", B: "an", C: "the", D: "Ø (no article)" }, ans: "A" },
+              { num: 21, q: "Choose the option that best fits blank (21):", opts: { A: "whom", B: "who", C: "that", D: "which" }, ans: "B" }
+            ]
+          },
+          {
+            title: "Advertisement / Leaflet 3",
+            heading: "ANNOUNCEMENT: PARENT-TEACHER CONFERENCE\nSchool Auditorium | Wednesday, September 25 (3:00 PM – 7:00 PM)",
+            text: "Dear Parents, we are pleased to invite you to our annual Parent-Teacher Conference. This event is a chance to meet teachers and discuss your child’s (22) ______ progress as well as any concerns.\nPlease sign up for a time slot in advance on our school website.\nStrong communication between home and school is crucial (23) ______ student success. We look forward (24) ______ you at the conference!",
+            questions: [
+              { num: 22, q: "Choose the option that best fits blank (22):", opts: { A: "academic", B: "social", C: "personal", D: "physical" }, ans: "A" },
+              { num: 23, q: "Choose the option that best fits blank (23):", opts: { A: "on", B: "for", C: "with", D: "by" }, ans: "B" },
+              { num: 24, q: "Choose the option that best fits blank (24):", opts: { A: "see", B: "to see", C: "to seeing", D: "seeing" }, ans: "C" }
+            ]
+          }
+        ],
+        part3: [
+          { num: 25, q: "a. Emily: That sounds frustrating. Perhaps your manager sees commitment differently because he grew up in a different work culture.\nb. Mark: I had a chat with my manager today about work ethic, and he thinks my generation isn’t as committed as his was.\nc. Emily: Hi Mark! What’s up? You look really thoughtful.", opts: { A: "a-b-c", B: "c-b-a", C: "b-c-a", D: "c-a-b" }, ans: "B" },
+          { num: 26, q: "a. David: I suppose older people sometimes find it hard to see how social media has become part of daily communication.\nb. Lena: That’s what I tried to explain, but she still thinks sharing photos online is unnecessary and risky.\nc. Lena: My grandma was asking me again why I spend so much time on social media.", opts: { A: "c-a-b", B: "b-c-a", C: "c-b-a", D: "a-c-b" }, ans: "A" },
+          { num: 27, q: "a. David: I know what you mean. I usually read news updates on my phone instead of waiting for the evening broadcast.\nb. Sarah: My dad keeps trying to convince me to watch the six o’clock TV news every evening.\nc. David: Hi Sarah, you look annoyed. What’s up?\nd. Sarah: Exactly! He doesn’t trust online headlines and insists that traditional TV programmes are far more reliable.\ne. David: Haha, it seems he thinks news on a screen only counts if it comes from a television channel!", opts: { A: "b-c-d-a-e", B: "c-b-d-a-e", C: "c-b-a-d-e", D: "c-b-d-e-a" }, ans: "C" },
+          { num: 28, q: "a. Mike: Hi Liam! What are you listening to?\nb. Liam: He says it’s just loud noise because he only likes classic rock from the 1980s.\nc. Mike: Oh, really? Why did he dislike it so much?\nd. Liam: It’s the new album by Nova Waves. My grandpa just heard it and immediately frowned.\ne. Mike: My mum says the same about my electronic music — different generations really have different tastes!", opts: { A: "a-c-d-b-e", B: "a-d-b-c-e", C: "d-a-b-c-e", D: "a-d-c-b-e" }, ans: "D" },
+          { num: 29, q: "a. Mrs. Smith: Tom, you have been looking at your smartphone all morning. Don’t you have any chores to do?\nb. Mrs. Smith: Even so, you still need to take out the rubbish and tidy your room.\nc. Tom: I know, Mum. I’ll do it as soon as we finish this section, I promise!\nd. Tom: I’m not playing games, Mum. I’m actually discussing a group project with my classmates.\ne. Mrs. Smith: Alright, but make sure everything is done before dinner time.", opts: { A: "a-b-c-d-e", B: "a-d-b-c-e", C: "c-a-b-d-e", D: "b-a-c-d-e" }, ans: "B" },
+          { num: 30, q: "Dear Kevin,\na. How do these differences affect communication and teamwork in a workplace with employees of different ages?\nb. I am writing to learn more about how younger and older generations differ in their use of technology.\nc. First, what are the main differences in their preferred ways of communicating, such as email and instant messaging?\nd. Lastly, what strategies can organisations use to bridge this technology-related communication gap?\ne. What misunderstandings commonly arise from these different communication habits?\nf. Thank you for taking the time to share your insights.\nBest regards,\nMinh", opts: { A: "c-d-e-b-a-f", B: "b-c-e-a-d-f", C: "b-e-c-d-a-f", D: "c-a-d-b-e-f" }, ans: "B" },
+          { num: 31, q: "Dear Professor,\na. How do their views on career growth and work-life balance differ?\nb. I would appreciate your insights into the differences between older and younger generations in their attitudes toward work.\nc. Finally, what advice would you offer to parents and managers who wish to understand younger people better?\nd. First, how does the idea of company loyalty differ between older and younger employees?\ne. What kinds of conflict can arise when these different attitudes toward work clash?\nf. I look forward to hearing your thoughts.\nYours faithfully,\nLan", opts: { A: "c-d-a-b-e-f", B: "c-d-a-e-f-b", C: "b-d-a-e-c-f", D: "b-a-d-e-c-f" }, ans: "C" },
+          { num: 32, q: "Dear Annie,\na. I am writing to ask for your advice on a disagreement I’m having with my parents over my future career.\nb. However, my true passion is digital arts, and I really want to pursue a career in the creative industry.\nc. They want me to follow in their footsteps and study medicine, which they believe is a stable career.\nd. Every time I try to share my dreams with them, it simply ends in a heated argument.\ne. I look forward to your helpful guidance.\nf. How can I communicate my career choice to them without worsening our generational differences?\nBest wishes,\nNam", opts: { A: "a-c-b-d-f-e", B: "a-b-c-d-e-f", C: "c-b-a-d-e-f", D: "a-d-b-c-e-f" }, ans: "A" },
+          { num: 33, q: "a. Furthermore, rapid technological progress means older and younger generations often rely on different tools for communication.\nb. The generation gap, or the difference in attitudes and values between age groups, is caused by several key factors.\nc. Consequently, these differences in life experience and beliefs often create misunderstandings at home and work.\nd. One major reason is the distinct historical and social background in which each generation was raised.\ne. Finally, differences in education and daily media habits also contribute significantly to the divide.", opts: { A: "b-a-d-e-c", B: "d-a-e-b-c", C: "b-d-a-e-c", D: "d-a-c-b-e" }, ans: "C" },
+          { num: 34, q: "a. Instead of dismissing unfamiliar opinions, people should listen actively and recognise that each generation has valuable lessons to share.\nb. In summary, bridging the generation gap requires mutual effort, patience, and open communication from everyone involved.\nc. To bridge the gap between older and younger generations, we must first realise that neither group has all the answers.\nd. Finally, finding shared hobbies and common goals can help build strong, positive bonds across age groups.\ne. Once this is recognised, both sides should try to communicate openly and respectfully without judging unfamiliar ideas.", opts: { A: "a-e-c-d-b", B: "a-c-e-d-b", C: "c-e-d-a-b", D: "c-e-a-d-b" }, ans: "D" },
+          { num: 35, q: "a. The generation gap in a family can often lead to misunderstandings between parents and teenage children.\nb. For instance, younger generations are digital natives who adopt new devices easily, while older adults may find them confusing.\nc. One of the main causes is the rapid development of technology and the changes it has brought to modern life.\nd. Therefore, both generations should make an effort to communicate patiently and learn from each other.\ne. As a result, older family members may sometimes feel left out of conversations that increasingly happen online.", opts: { A: "b-a-c-d-e", B: "a-c-b-e-d", C: "a-b-c-d-e", D: "d-a-c-b-e" }, ans: "B" }
+        ],
+        part4: [
+          {
+            title: "Text Completion 1",
+            heading: "UNDERSTANDING TEENAGE INDEPENDENCE",
+            text: "It is completely natural for teenagers and parents to disagree over daily habits and weekend plans from time to time. Young people often complain that adults are old-fashioned and overly strict about curfews, while parents sometimes forget how they themselves felt when they were young. To express their growing individuality, teenagers may choose bold clothes, hairstyles, and music (36) ______.\n\n(37) ______, many teens gradually create a lively youth culture of their own. If their bold new style surprises older relatives at family gatherings, they often feel like confident trendsetters, (38) ______. Sometimes young people reject helpful advice simply to look independent in front of close friends; (39) ______ of learning real responsibility.\n\nIn reality, growing up means learning to make sensible personal choices rather than opposing every family rule at home. If teenagers truly want greater personal freedom and privacy, polite cooperation and honest daily communication must be part of their plan. (40) ______, parents will gradually trust them with greater independence.\n(Adapted from Tiếng Anh 11 Global Success, Unit 2 – Reading)",
+            questions: [
+              { num: 36, q: "Blank (36):", opts: { A: "annoyed their parents at home", B: "that annoying their parents easily", C: "that often surprise their parents", D: "which their parents are surprised" }, ans: "C" },
+              { num: 37, q: "Blank (37):", opts: { A: "Felt distant from the adult world", B: "Feeling distant from the adult world", C: "To feel distant from the adult world", D: "The adult world feels very distant" }, ans: "B" },
+              { num: 38, q: "Blank (38):", opts: { A: "a strong sense of pride is given", B: "given to them as a sense of pride", C: "which giving them a strong sense of pride", D: "giving them a strong sense of pride" }, ans: "D" },
+              { num: 39, q: "Blank (39):", opts: { A: "however, opposing every rule ignores the importance", B: "therefore, opposing every rule proves the importance", C: "moreover, every opposed rule shows the importance", D: "consequently, every rule ignores the real importance" }, ans: "A" },
+              { num: 40, q: "Blank (40):", opts: { A: "Impressing by this mature attitude", B: "Impressed by this mature attitude", C: "They are impressed by this attitude", D: "To impress by this mature attitude" }, ans: "B" }
+            ]
+          },
+          {
+            title: "Text Completion 2",
+            heading: "NUCLEAR AND EXTENDED FAMILIES TODAY",
+            text: "Family structures vary widely across different cultures and regions of the world. In North America and Northern Europe, the small nuclear family is commonly viewed as the standard household model; (41) ______ in many other parts of the world. Historians often explain that the nuclear family grew popular in Western societies mainly during rapid industrialisation and urban growth.\n\n(42) ______, many young workers had to leave their large extended households in the countryside to find factory jobs. Urban apartments were also much smaller than rural homes, (43) ______ for several generations to live together comfortably. Consequently, parents began managing daily cooking, housework, and childcare on their own rather than sharing these duties with grandparents.\n\nEven so, modern family life is far more connected than many people assume. In countries like Italy, nuclear families still interact closely every week with relatives (44) ______. Although living in separate flats provides privacy, regular visits keep generational bonds strong, (45) ______.\n(Adapted from Tiếng Anh 11 Global Success, Unit 2 – Culture)",
+            questions: [
+              { num: 41, q: "Blank (41):", opts: { A: "therefore, extended families are no longer common", B: "similarly, extended families rarely remain very common", C: "consequently, nuclear families remain much more common", D: "in contrast, extended families remain very common" }, ans: "D" },
+              { num: 42, q: "Blank (42):", opts: { A: "Forcing to move to industrial cities", B: "Forced to move to industrial cities", C: "They were forced to move to cities", D: "Having forced to move to big cities" }, ans: "B" },
+              { num: 43, q: "Blank (43):", opts: { A: "so they did not have enough space", B: "they did not have enough living space", C: "but they did not have enough space", D: "so not having enough space inside" }, ans: "A" },
+              { num: 44, q: "Blank (44):", opts: { A: "lived in the very same street", B: "are living in the same street", C: "living in the very same street", D: "who living in the same street" }, ans: "C" },
+              { num: 45, q: "Blank (45):", opts: { A: "helping both old and young feel supported", B: "both old and young feel well supported", C: "helped to make old and young supported", D: "that helps old and young feel supported" }, ans: "A" }
+            ]
+          }
+        ],
+        part5: [
+          { num: 46, original: "John is not allowed to use that computer without permission. (MUSTN’T)", starter: "John", key: "John mustn’t use that computer without permission." },
+          { num: 47, original: "Younger people are required to show respect to older family members. (HAVE TO)", starter: "Younger people", key: "Younger people have to show respect to older family members." },
+          { num: 48, original: "It is a good idea for parents to try to understand their teenage children. (SHOULD)", starter: "Parents", key: "Parents should try to understand their teenage children." },
+          { num: 49, original: "If I were you, I would spend more time talking with my children. (SHOULD)", starter: "You", key: "You should spend more time talking with your children." },
+          { num: 50, original: "It is not necessary for children to follow in their parents’ footsteps. (DON’T HAVE TO)", starter: "Children", key: "Children don’t have to follow in their parents’ footsteps." }
+        ]
+      },
+      3: {
+        title: "UNIT 3: CITIES OF THE FUTURE",
+        shortTitle: "Unit 3: Cities of the Future",
+        teacher: "Giáo viên soạn: Cô Trần Thị Tuyết Nhung | Phản biện: Thầy Trần Minh Trung",
+        part1: [
+          { num: 1, q: "Traffic jams are one of the city’s biggest problems, especially during morning ______.", opts: { A: "rush hour", B: "peak season", C: "crisis", D: "pandemic" }, ans: "A" },
+          { num: 2, q: "Building modern public ______ such as roads, bridges, and metro lines supports economic growth.", opts: { A: "building", B: "skyscraper", C: "infrastructure", D: "centre" }, ans: "C" },
+          { num: 3, q: "The new underground metro line has allowed city dwellers to ______ much more easily.", opts: { A: "make up", B: "get around", C: "get out", D: "move away" }, ans: "B" },
+          { num: 4, q: "Green parks and smart facilities will make future cities much more ______ for residents.", opts: { A: "live", B: "alive", C: "liveable", D: "lively" }, ans: "C" },
+          { num: 5, q: "Smart cities use modern technologies to save time and provide better public ______.", opts: { A: "services", B: "agriculture", C: "industry", D: "economy" }, ans: "A" },
+          { num: 6, q: "Old petrol buses will soon be ______ with eco-friendly electric vehicles in smart urban centres.", opts: { A: "provided", B: "replaced", C: "predicted", D: "impressed" }, ans: "B" },
+          { num: 7, q: "Eco-friendly public transport will produce less waste and will be ______ by smart computers.", opts: { A: "predicted", B: "impressed", C: "reduced", D: "controlled" }, ans: "D" },
+          { num: 8, q: "Green ______ covered with roof gardens will replace crowded old blocks of flats downtown.", opts: { A: "space", B: "skyscrapers", C: "energy", D: "fields" }, ans: "B" },
+          { num: 9, q: "Right now, city engineers ______ the water from the new smart filtration plant for quality.", opts: { A: "taste", B: "tasted", C: "are tasting", D: "were tasting" }, ans: "C" },
+          { num: 10, q: "The chef tasted the organic vegetable soup ______ before serving it at the eco-festival.", opts: { A: "cautious", B: "more cautious", C: "cautiously", D: "much cautiously" }, ans: "C" },
+          { num: 11, q: "Because the bus was delayed during rush hour, the commuter looked rather ______.", opts: { A: "worry", B: "worrying", C: "worrier", D: "worried" }, ans: "D" },
+          { num: 12, q: "I ______ that living in a green smart city is great for young families.", opts: { A: "think", B: "am thinking", C: "thought", D: "have thought" }, ans: "A" },
+          { num: 13, q: "We ______ the urban planner tomorrow afternoon at his office to discuss the park project.", opts: { A: "see", B: "saw", C: "were seeing", D: "are seeing" }, ans: "D" },
+          { num: 14, q: "Who is that driver shouting at in the traffic jam? He sounds very ______.", opts: { A: "angry", B: "angrily", C: "happy", D: "happily" }, ans: "A" },
+          { num: 15, q: "Why ______ you ______ the flowers in the smart lobby, Linh? They’re made of plastic!", opts: { A: "do / smell", B: "are / smelling", C: "could / smell", D: "did / smell" }, ans: "B" }
+        ],
+        part2: [
+          {
+            title: "Advertisement / Leaflet 1",
+            heading: "NEOCITY: ECO-CITY FUTURE LIVING PROJECT\nWhere Smart Urban Planning Meets Sustainability",
+            text: "Tired of polluted air and heavy traffic? Our residential spaces (16) ______ remarkably fresh and clean thanks to vertical forests and air-purification towers.\nRight now, environmental experts are (17) ______ monitoring the microclimate of our green zones to ensure healthy living conditions.\nAs you walk along our pedestrian-only pathways, the neighbourhood (18) ______ and quiet, free from traffic noise. Visit our sales office today!",
+            questions: [
+              { num: 16, q: "Choose the option that best fits blank (16):", opts: { A: "feel", B: "are feeling", C: "feel like", D: "are felt" }, ans: "A" },
+              { num: 17, q: "Choose the option that best fits blank (17):", opts: { A: "careful", B: "careless", C: "carefully", D: "carelessly" }, ans: "C" },
+              { num: 18, q: "Choose the option that best fits blank (18):", opts: { A: "sounding peaceful", B: "is sounding peacefully", C: "sounds peacefully", D: "sounds peaceful" }, ans: "D" }
+            ]
+          },
+          {
+            title: "Advertisement / Leaflet 2",
+            heading: "FUTURE TRANSIT: SMART URBAN MOBILITY\nClean, Fast, and Stress-Free Daily Commutes",
+            text: "Ready to upgrade your daily travel? Future Transit is introducing an AI-powered public transport system designed (19) ______ modern urban areas.\nAt this very moment, our engineers (20) ______ the speed and safety of electric buses along dedicated lanes.\n(21) ______, our smart ticketing app appears super simple to use, letting you book trips with one tap!",
+            questions: [
+              { num: 19, q: "Choose the option that best fits blank (19):", opts: { A: "at", B: "with", C: "about", D: "for" }, ans: "D" },
+              { num: 20, q: "Choose the option that best fits blank (20):", opts: { A: "are testing", B: "test", C: "tested", D: "have tested" }, ans: "A" },
+              { num: 21, q: "Choose the option that best fits blank (21):", opts: { A: "However", B: "Furthermore", C: "While", D: "Although" }, ans: "B" }
+            ]
+          },
+          {
+            title: "Advertisement / Leaflet 3",
+            heading: "SKYNEST SMART APARTMENTS\nNext-Generation Eco-Friendly Living in the City Centre",
+            text: "Experience smart living at SkyNest! Every apartment has sensors that automatically adjust lighting and temperature for maximum energy (22) ______.\nRight now, our designers (23) ______ sustainable materials to build stylish yet practical homes.\nThanks to soundproof glass and green roof terraces, your living room (24) ______ remarkably calm even in the heart of the city!",
+            questions: [
+              { num: 22, q: "Choose the option that best fits blank (22):", opts: { A: "efficient", B: "efficiently", C: "efficiency", D: "efficiencies" }, ans: "C" },
+              { num: 23, q: "Choose the option that best fits blank (23):", opts: { A: "are carefully selecting", B: "are careful selecting", C: "carefully select", D: "careful select" }, ans: "A" },
+              { num: 24, q: "Choose the option that best fits blank (24):", opts: { A: "feel", B: "feels", C: "is feeling", D: "felt" }, ans: "B" }
+            ]
+          }
+        ],
+        part3: [
+          { num: 25, q: "a. Mark: That sounds amazing! Do you think there will be fewer traffic jams then?\nb. Nam: Definitely. AI-controlled public transport and electric shuttles will reduce congestion greatly.\nc. Nam: I just read an article about smart cities in 2050, and they look super eco-friendly.", opts: { A: "c-a-b", B: "a-c-b", C: "b-a-c", D: "c-b-a" }, ans: "A" },
+          { num: 26, q: "a. Lan: Yes, it has smart sensors to control lighting and temperature automatically.\nb. Mai: Are you excited about moving into that new high-rise smart apartment next month?\nc. Mai: Wow, that will certainly help your family save a lot of electricity!", opts: { A: "a-b-c", B: "b-a-c", C: "b-c-a", D: "c-a-b" }, ans: "B" },
+          { num: 27, q: "a. Tom: Exactly! And roof gardens on tall buildings will also help cool down the urban atmosphere.\nb. Linh: I completely agree. Living in a green city will definitely improve our physical and mental health.\nc. Tom: Have you seen the new design for the eco-friendly neighbourhood downtown?\nd. Linh: Yes, I love how they are replacing old highways with wide pedestrian zones and cycle paths.\ne. Tom: Let’s hope more urban planners adopt this sustainable model soon.", opts: { A: "c-d-a-b-e", B: "c-b-a-d-e", C: "a-d-c-b-e", D: "d-c-a-b-e" }, ans: "A" },
+          { num: 28, q: "a. Sarah: That’s true, so governments need to invest heavily in cybersecurity to protect citizens’ data.\nb. Minh: I’m a bit worried about privacy, though, because smart sensors will collect data everywhere.\nc. Minh: How do you think daily life will change when artificial intelligence manages all city services?\nd. Sarah: Well, everything from waste collection to healthcare will become much faster and more efficient.\ne. Minh: I agree. If online safety is guaranteed, smart cities will truly be wonderful places to live.", opts: { A: "c-b-a-d-e", B: "d-c-b-a-e", C: "c-d-b-a-e", D: "b-c-d-a-e" }, ans: "C" },
+          { num: 29, q: "a. Mai: That sounds super convenient! What about private cars — will they still be allowed in the city centre?\nb. David: Have you heard about the new plan to turn our downtown into a zero-emission zone by 2035?\nc. Mai: Really? How will people travel to work if petrol vehicles are banned there?\nd. David: No, only electric vehicles and emergency services will have access, making the air much cleaner.\ne. David: Commuters will use AI-controlled electric buses and shared bicycles along dedicated lanes instead.", opts: { A: "b-c-e-a-d", B: "b-a-d-c-e", C: "c-b-e-a-d", D: "b-c-d-a-e" }, ans: "A" },
+          { num: 30, q: "Dear Alex,\na. Outside the building, all the buses are electric and run on AI-controlled lanes, making my daily commute effortless.\nb. I am writing to tell you about my amazing experience living in this newly built smart eco-city.\nc. You really should visit me next month so we can explore these futuristic facilities together!\nd. Inside my apartment, smart sensors automatically adjust the lighting and temperature, so the space always feels comfortable.\ne. Above this residential floor is a massive roof garden, where neighbours gather to enjoy fresh air every evening.\nBest wishes,\nHuy", opts: { A: "b-e-d-a-c", B: "d-b-e-a-c", C: "b-d-e-a-c", D: "b-d-a-e-c" }, ans: "C" },
+          { num: 31, q: "Dear City Council Members,\na. In addition to improving road safety, installing solar-powered streetlights would save a great deal of public electricity.\nb. I am writing to suggest two sustainable upgrades for our local neighbourhood infrastructure.\nc. Thank you for considering these ideas to make our community a greener and more liveable place.\nd. Currently, heavy traffic on our main roads causes serious air pollution and noise for local residents.\ne. To solve this traffic issue, creating dedicated cycle paths and pedestrian-only zones should be our first priority.\nSincerely,\nMinh Anh", opts: { A: "b-a-d-e-c", B: "b-d-e-a-c", C: "d-b-e-a-c", D: "b-d-a-e-c" }, ans: "B" },
+          { num: 32, q: "Dear Sarah,\na. In addition to these eco-friendly buildings, the city has replaced petrol buses with driverless electric shuttles that run on schedule.\nb. I am writing to share my excitement about moving to GreenVale, a newly built smart city, last month.\nc. You should definitely visit me during your upcoming holiday so we can experience this futuristic lifestyle together!\nd. My new apartment tower features a massive roof garden, which keeps the indoor air remarkably cool and fresh.\ne. Because of this modern transit system, my daily commute to the office now takes less than fifteen minutes without traffic jams.\nBest wishes,\nMinh", opts: { A: "b-a-e-d-c", B: "b-d-a-e-c", C: "d-b-a-e-c", D: "b-d-e-a-c" }, ans: "B" },
+          { num: 33, q: "a. However, experts warn that the high initial cost of building smart infrastructure remains a major challenge for developing nations.\nb. In the near future, urban centres will rely heavily on renewable energy and automated systems to operate smoothly.\nc. For instance, smart grids will distribute electricity efficiently, while vertical farms will provide fresh food locally.\nd. Despite these financial hurdles, the long-term environmental and social benefits make smart cities worth the investment.\ne. This transformation aims to reduce carbon footprints and create healthier living environments for growing populations.", opts: { A: "b-e-c-a-d", B: "b-c-e-a-d", C: "e-b-c-a-d", D: "b-e-a-c-d" }, ans: "A" },
+          { num: 34, q: "a. As a result, Maya no longer spends hours stuck in traffic jams and arrives at her office feeling completely relaxed.\nb. Five years ago, Maya moved from a crowded, polluted capital to NeoTown, a newly developed sustainable city.\nc. Besides this stress-free commute, she also loves the clean air outside, which smells wonderfully fresh thanks to zero-emission vehicles.\nd. Looking back, she believes moving to this futuristic community was the best decision for her family’s well-being.\ne. Today, she travels to work on a silent, driverless electric tram that runs accurately on schedule.", opts: { A: "b-c-e-a-d", B: "b-e-c-a-d", C: "c-b-e-a-d", D: "b-e-a-c-d" }, ans: "D" },
+          { num: 35, q: "a. However, building such high-tech infrastructure requires massive financial investment, which remains a major obstacle for developing nations.\nb. In the coming decades, smart cities are expected to transform urban living by integrating artificial intelligence into public services.\nc. Ultimately, overcoming these financial barriers will be the key to creating sustainable and liveable communities for future generations.\nd. For instance, automated traffic networks will cut carbon emissions, while smart power grids will prevent unnecessary energy waste.\ne. These technological innovations will not only protect the environment but also improve the overall quality of life for city dwellers.", opts: { A: "b-e-d-a-c", B: "b-d-e-a-c", C: "d-b-e-a-c", D: "b-d-a-e-c" }, ans: "B" }
+        ],
+        part4: [
+          {
+            title: "Text Completion 1",
+            heading: "SUSTAINABLE ARCHITECTURE IN FUTURE CITIES",
+            text: "As global urban populations continue to grow rapidly, modern architects are rethinking how cities of the future should be planned and built. Tomorrow’s cities will no longer be crowded concrete jungles filled with air pollution and extreme summer heat. Instead, urban planners are developing eco-friendly residential neighbourhoods (36) ______. Often covered in lush vertical forests, these innovative buildings absorb large amounts of carbon dioxide while keeping the surrounding air cool and fresh.\n\nSmart energy management also plays a vital role in sustainable urban design. Many modern skyscrapers now feature rooftop solar panels and small wind turbines, (37) ______. Residents in these smart neighbourhoods can monitor their daily electricity use on mobile apps, (38) ______. Smart glass windows also adjust their shade to block strong sunlight; (39) ______ during hot summer afternoons.\n\nOf course, transforming older urban centres into green cities still requires large budgets and careful long-term planning. Yet when local authorities and architects cooperate effectively, zero-emission smart cities (40) ______ for millions of urban residents worldwide.\n(Adapted from Tiếng Anh 11 Global Success, Unit 3 – Reading)",
+            questions: [
+              { num: 36, q: "Blank (36):", opts: { A: "combined green technology with natural spaces", B: "which combines green technology with nature", C: "that combine green technology with nature", D: "where combine green technology with nature" }, ans: "C" },
+              { num: 37, q: "Blank (37):", opts: { A: "allowing them to produce clean electricity", B: "allowed them to produce clean electricity", C: "they allow them to produce clean power", D: "that allow them to produce clean power" }, ans: "A" },
+              { num: 38, q: "Blank (38):", opts: { A: "it makes saving energy much simpler", B: "that makes saving energy much simpler", C: "made saving energy much simpler daily", D: "which makes saving energy much simpler" }, ans: "D" },
+              { num: 39, q: "Blank (39):", opts: { A: "however, buildings require much more artificial air conditioning", B: "consequently, buildings require far less artificial air conditioning", C: "instead, artificial air conditioning requires far cooler buildings", D: "nevertheless, far less air conditioning requires warmer buildings" }, ans: "B" },
+              { num: 40, q: "Blank (40):", opts: { A: "becoming a clean and liveable reality", B: "to become a clean and liveable reality", C: "they will become a liveable reality", D: "will become a clean, liveable reality" }, ans: "D" }
+            ]
+          },
+          {
+            title: "Text Completion 2",
+            heading: "SMART MOBILITY AND AI-DRIVEN INFRASTRUCTURE",
+            text: "Traffic congestion and high carbon emissions have long been major daily problems for large cities around the world. To solve these urgent issues, cities of the future are investing heavily in intelligent transport networks (41) ______. Driverless electric buses and quiet shuttles will travel smoothly along dedicated lanes, sharing real-time traffic data to prevent road accidents and reduce waiting times. Using a single digital app, (42) ______ and pay easily without carrying cash.\n\nBeyond eco-friendly public transport, everyday urban infrastructure is becoming much more responsive to residents’ daily safety and comfort needs. Smart streetlights, (43) ______, automatically brighten when pedestrians walk past at night and dim on empty streets to save electricity. Underground waste containers also use smart sensors to alert cleaning teams before rubbish overflows onto public pavements.\n\n(44) ______, some critics still worry that relying too heavily on machines may make city life feel less personal. In reality, combining smart technology with human-centred urban design (45) ______ to enjoy safer, cleaner, and far more connected city lives.\n(Adapted from Tiếng Anh 11 Global Success, Unit 3 – Writing)",
+            questions: [
+              { num: 41, q: "Blank (41):", opts: { A: "powering by artificial intelligence and sensors", B: "powered by artificial intelligence and sensors", C: "are powered by AI and smart sensors", D: "which powering by AI and smart sensors" }, ans: "B" },
+              { num: 42, q: "Blank (42):", opts: { A: "commuters can check bus arrival times", B: "bus arrival times can be checked easily", C: "checking bus arrival times is simple", D: "the app checks bus arrival times fast" }, ans: "A" },
+              { num: 43, q: "Blank (43):", opts: { A: "that are fitted with motion sensors", B: "are fitted with modern motion sensors", C: "which are fitted with motion sensors", D: "fitting with modern solar motion sensors" }, ans: "C" },
+              { num: 44, q: "Blank (44):", opts: { A: "Because these smart systems rarely bring daily convenience", B: "Since daily convenience rarely brings these smart systems", C: "Unless these smart systems bring less daily convenience", D: "Although these smart systems bring undeniable daily convenience" }, ans: "D" },
+              { num: 45, q: "Blank (45):", opts: { A: "which will allow future city dwellers", B: "future city dwellers will be allowed", C: "will allow future city dwellers", D: "allowing future city dwellers everywhere" }, ans: "C" }
+            ]
+          }
+        ],
+        part5: [
+          { num: 46, original: "Many residents felt irritated when the city delayed building the new green roof parks. (DELAYING)", starter: "Delaying", key: "Delaying the construction of the new green roof parks irritated many residents / made many residents feel irritated." },
+          { num: 47, original: "The slow progress of the smart traffic project in the city centre was quite disappointing to commuters. (DISAPPOINTED)", starter: "Local commuters", key: "Local commuters felt / were quite disappointed with / about the slow progress of the smart traffic project in the city centre." },
+          { num: 48, original: "Many city dwellers feel frustrated when the smart ticketing app crashes during rush hour. (FIND)", starter: "Many city dwellers find", key: "Many city dwellers find it frustrating when the smart ticketing app crashes during rush hour." },
+          { num: 49, original: "To many residents, the automated public transport system seems extremely reliable at the moment. (BELIEVE)", starter: "Many residents", key: "Many residents believe (that) the automated public transport system is extremely reliable at the moment." },
+          { num: 50, original: "The water from the new smart filtration plant has a surprisingly clean taste. (TASTES)", starter: "The water", key: "The water from the new smart filtration plant tastes surprisingly clean." }
+        ]
+      },
+      4: {
+        title: "UNIT 4: ASEAN AND VIET NAM",
+        shortTitle: "Unit 4: ASEAN and Viet Nam",
+        teacher: "Giáo viên soạn: Cô Nguyễn Thị Thanh Trúc | Phản biện: Cô Mai Hồng Ngọc",
+        part1: [
+          { num: 1, q: "Through dedication and strict discipline, the young athlete managed to ______ her goal at the SEA Games.", opts: { A: "apply", B: "involve", C: "promote", D: "achieve" }, ans: "D" },
+          { num: 2, q: "The main ______ chosen for the upcoming youth festival is “Unity in Diversity”, reflecting ASEAN’s core values.", opts: { A: "theme", B: "feature", C: "discussion", D: "issue" }, ans: "A" },
+          { num: 3, q: "To ______ the ASEAN Youth Volunteer Programme, applicants must show strong leadership and teamwork skills.", opts: { A: "look for", B: "qualify for", C: "depend on", D: "care about" }, ans: "B" },
+          { num: 4, q: "Youth leaders often ______ the voices and hopes of the younger generation at regional ASEAN forums.", opts: { A: "contribute", B: "introduce", C: "represent", D: "participate" }, ans: "C" },
+          { num: 5, q: "Viet Nam was proud to ______ the ASEAN Summit, welcoming leaders from across Southeast Asia.", opts: { A: "cover", B: "support", C: "host", D: "prepare" }, ans: "C" },
+          { num: 6, q: "Fluency in English gives young workers in Viet Nam and across ASEAN a significant ______ in the job market.", opts: { A: "challenge", B: "difficulty", C: "requirement", D: "advantage" }, ans: "D" },
+          { num: 7, q: "Students are strongly encouraged to ______ in volunteer activities organised by the ASEAN Secretariat.", opts: { A: "participate", B: "represent", C: "arrange", D: "contribute" }, ans: "A" },
+          { num: 8, q: "Viet Nam has experienced steady economic growth thanks to its ______ trade ties with regional neighbours.", opts: { A: "unstable", B: "declining", C: "limited", D: "growing" }, ans: "D" },
+          { num: 9, q: "Young volunteers should avoid ______ stereotypes when working with peers from different ASEAN countries.", opts: { A: "to be formed", B: "forming", C: "to form", D: "having formed" }, ans: "B" },
+          { num: 10, q: "Overall, I take great pleasure in ______ our school ASEAN club and learning about neighbouring cultures.", opts: { A: "joining", B: "to join", C: "join", D: "being joined" }, ans: "A" },
+          { num: 11, q: "ASEAN member countries share a common goal of ______ regional peace, trade, and cultural exchange.", opts: { A: "foster", B: "fostering", C: "fostered", D: "being fostered" }, ans: "B" },
+          { num: 12, q: "Because Linh was nervous during her talk on ASEAN history, she kept ______ down at her notes.", opts: { A: "look", B: "to look", C: "looking", D: "to looking" }, ans: "C" },
+          { num: 13, q: "Nam got top marks in the regional quiz because he spent all week ______ ASEAN facts and traditions.", opts: { A: "review", B: "reviewing", C: "to review", D: "to be reviewed" }, ans: "B" },
+          { num: 14, q: "Many teachers believe that ______ to traditional music from ASEAN countries helps students value diversity.", opts: { A: "listened", B: "be listening", C: "listening", D: "listen" }, ans: "C" },
+          { num: 15, q: "Joining regional sports festivals ______ a wonderful way for Vietnamese athletes to build friendships.", opts: { A: "were", B: "have been", C: "are", D: "is" }, ans: "D" }
+        ],
+        part2: [
+          {
+            title: "Advertisement / Leaflet 1",
+            heading: "ASEAN IS TRENDING: VIET NAM’S DIGITAL FUTURE\nYouth Tech & Culture Forum | Southeast Asia Connected",
+            text: "From viral dances to online games, the digital world is (16) ______ across Southeast Asia, connecting millions of young people.\nWith so much happening online, it can be hard to (17) ______ out. Yet Viet Nam has become a key player through creative tech startups and viral digital content.\nWith one of the youngest and most (18) ______ online communities in the region, Vietnamese creators are helping shape ASEAN’s digital future!",
+            questions: [
+              { num: 16, q: "Choose the option that best fits blank (16):", opts: { A: "exploding", B: "exploded", C: "explodes", D: "being exploded" }, ans: "A" },
+              { num: 17, q: "Choose the option that best fits blank (17):", opts: { A: "break", B: "turn", C: "stand", D: "rule" }, ans: "C" },
+              { num: 18, q: "Choose the option that best fits blank (18):", opts: { A: "silent", B: "active", C: "cautious", D: "sincere" }, ans: "B" }
+            ]
+          },
+          {
+            title: "Advertisement / Leaflet 2",
+            heading: "CONNECT, SHARE, AND EXPLORE ASEAN\nASEAN Youth Friendship Network | Start Your Journey Today!",
+            text: "The future of ASEAN is in the (19) ______ of its young people. Make friends with exchange students, learn words from another ASEAN language, and explore regional traditions!\nBy being (20) ______ to new friendships, you help build a peaceful and cooperative community.\nBe proud of your Vietnamese heritage and eager to learn from others. Your generation has the power (21) ______ a united and creative ASEAN!",
+            questions: [
+              { num: 19, q: "Choose the option that best fits blank (19):", opts: { A: "legs", B: "hands", C: "shoulders", D: "eyes" }, ans: "B" },
+              { num: 20, q: "Choose the option that best fits blank (20):", opts: { A: "isolated", B: "resistant", C: "open", D: "distant" }, ans: "C" },
+              { num: 21, q: "Choose the option that best fits blank (21):", opts: { A: "shape", B: "shaping", C: "to shape", D: "to be shaped" }, ans: "C" }
+            ]
+          },
+          {
+            title: "Advertisement / Leaflet 3",
+            heading: "WE ARE ASEAN: SHARED CULTURES ACROSS SOUTHEAST ASIA\nRegional Cultural Exchange Week",
+            text: "Have you noticed how Vietnamese pho is loved in Thailand, or how Thai pop songs are popular in Indonesia? ASEAN is a region (22) ______ diverse cultures blend in inspiring ways.\nUnderstanding these shared cultural links brings neighbours closer and breaks (23) ______ old stereotypes.\nToday, Vietnamese films are screened across the region, and Vietnamese artists actively collaborate with (24) ______ across ASEAN to celebrate shared creativity!",
+            questions: [
+              { num: 22, q: "Choose the option that best fits blank (22):", opts: { A: "where", B: "which", C: "when", D: "that" }, ans: "A" },
+              { num: 23, q: "Choose the option that best fits blank (23):", opts: { A: "out", B: "up", C: "away", D: "down" }, ans: "D" },
+              { num: 24, q: "Choose the option that best fits blank (24):", opts: { A: "another", B: "the other", C: "others", D: "other" }, ans: "C" }
+            ]
+          }
+        ],
+        part3: [
+          { num: 25, q: "a. Nick: And the colours — blue for peace, red for dynamism, white for purity, and yellow for prosperity — come from all national flags.\nb. Linda: Exactly! They represent the ASEAN member states bound together in friendship, and the circle symbolises unity.\nc. Nick: Have you noticed the ASEAN flag has golden rice stalks in the emblem?", opts: { A: "c-a-b", B: "b-a-c", C: "a-c-b", D: "c-b-a" }, ans: "D" },
+          { num: 26, q: "a. Linh: I think it’s the beautiful beaches and friendly local people.\nb. John: What makes Viet Nam so popular with tourists from ASEAN countries?\nc. John: Yes, and delicious Vietnamese street food is another big reason they love visiting!", opts: { A: "b-a-c", B: "a-b-c", C: "b-c-a", D: "c-a-b" }, ans: "A" },
+          { num: 27, q: "a. Mai: Electronics and manufacturing industries are growing rapidly, creating numerous job opportunities.\nb. Tuan: That’s impressive. How does this boost Viet Nam’s profile in the region?\nc. Mai: Viet Nam has become a major manufacturing hub within ASEAN.\nd. Mai: It strengthens our economic standing and expands our trade relations with partner countries.\ne. Tuan: What sectors are showing particular promise for future growth?", opts: { A: "a-b-c-e-d", B: "c-e-a-b-d", C: "c-b-d-e-a", D: "a-e-c-b-d" }, ans: "B" },
+          { num: 28, q: "a. Bonnie: It was busy, but I’m glad I stuck to walking and river taxis — I saw so much more than from a bus.\nb. Jack: That makes sense! Everyone says river taxis skip all the traffic jams and are very affordable.\nc. Bonnie: Exactly! Walking let me notice small details, and the riverboats made commuting feel like an adventure.\nd. Jack: You stayed longer in Bangkok than planned. Did the city charm you despite the heavy traffic?\ne. Jack: Exploring temples and markets on foot and by boat must have been an incredible experience!", opts: { A: "d-a-b-c-e", B: "e-c-a-b-d", C: "d-b-a-e-c", D: "b-a-d-c-e" }, ans: "A" },
+          { num: 29, q: "a. Paul: Actually, it serves as a grand symbol of Brunei, housing the Sultan’s family and key government halls.\nb. Paul: Have you ever read about the Istana Nurul Iman palace in Brunei?\nc. Mary: Wow, it sounds like an extraordinary architectural masterpiece!\nd. Paul: In addition, it features a huge banquet hall for thousands of guests and a grand private mosque.\ne. Mary: Not yet, but I heard it is decorated with fine marble, gold details, and silk tapestries.", opts: { A: "a-c-d-e-b", B: "b-e-d-c-a", C: "a-c-b-e-d", D: "b-e-a-c-d" }, ans: "D" },
+          { num: 30, q: "Dear Camp Participants,\na. The next session includes a cooking workshop to prepare laab, the flavourful Lao salad, followed by a Lao language class.\nb. On arrival, we’ll fly to Vientiane and then take a four-hour bus ride to Vang Vieng, where we’ll stay throughout the camp.\nc. Then comes Day 4, when we’ll experience Boun Bang Fai, the traditional Rocket Festival featuring parades, music, and dance.\nd. After settling in, you’ll meet sixty ASEAN participants before visiting Wat Kang and exploring Tham Xang, the Elephant Cave.\ne. On the final day, the camp will conclude with a closing ceremony before you return to Viet Nam.\nIf you need any additional information, feel free to ask!\nBest regards,\nSengphet", opts: { A: "d-c-a-b-e", B: "b-d-a-c-e", C: "b-a-d-c-e", D: "d-b-a-c-e" }, ans: "B" },
+          { num: 31, q: "Dear ASEAN friends,\nMy name is Thanh, and I’m from Viet Nam.\na. It was an unforgettable experience, as we joined traditional games like bamboo dancing, stilt walking, and tug of war.\nb. Last summer, I had the wonderful chance to join a cultural exchange workshop for young people from ASEAN countries.\nc. I also took part in discussions about gender equality, cultural diversity, and peace in the region.\nd. These fun activities taught us how to work as a team and become better leaders.\ne. Thanks to that, I became more confident and better at sharing my ideas.\nf. I believe that young people like us can play an important role in making our community more united.\nI hope we’ll meet again in the next event!\nBest wishes,\nThanh", opts: { A: "d-c-b-a-e-f", B: "b-a-d-c-e-f", C: "d-a-e-c-b-f", D: "b-c-e-a-d-f" }, ans: "B" },
+          { num: 32, q: "Dear ASEAN youth members,\nMy name is Minh, and I am a student representative from Viet Nam.\na. In addition, participants will enjoy traditional music and dance performances from different ASEAN countries.\nb. We are delighted to invite you to our upcoming ASEAN Youth Cultural Exchange at our school next month.\nc. The event will include interactive workshops where young people can share traditions and make new friends.\nd. We believe this event will strengthen friendships among ASEAN youth and promote cultural understanding.\ne. To join this experience, please register by 15 December through the online form provided by our committee.\nf. We look forward to welcoming you and creating unforgettable memories together!\nBest regards,\nMinh Nguyen", opts: { A: "b-a-c-f-d-e", B: "c-b-a-d-e-f", C: "b-c-a-d-e-f", D: "b-c-d-a-f-e" }, ans: "C" },
+          { num: 33, q: "a. This active strategy has significantly raised our country’s standing within the region.\nb. Viet Nam has repeatedly shown its strong commitment to ASEAN through numerous initiatives.\nc. These range from hosting major summits to leading collaborative environmental programmes.\nd. Such efforts not only strengthen regional solidarity but also address urgent shared challenges.\ne. As a result, Viet Nam is now widely viewed as a key pillar of the ASEAN community.", opts: { A: "b-c-d-a-e", B: "b-a-c-d-e", C: "a-b-c-d-e", D: "c-b-a-e-d" }, ans: "A" },
+          { num: 34, q: "a. This, in turn, creates a continuous cycle of mutual trust and stronger cooperation.\nb. A prime example is Viet Nam’s role as ASEAN Chair, where it successfully bridged differing national viewpoints.\nc. The country’s diplomatic efforts focus on building mutual understanding among member states.\nd. This reliable role as a bridge-builder has boosted Viet Nam’s reputation across Southeast Asia.\ne. Such an approach proves especially valuable when helping to settle complex regional issues.", opts: { A: "c-d-b-e-a", B: "c-a-b-d-e", C: "c-e-b-d-a", D: "c-b-e-d-a" }, ans: "C" },
+          { num: 35, q: "a. These lively performances not only bring great joy, but also connect generations and preserve cultural heritage.\nb. During festive days, skilled performers showcase stilt walking, demonstrating amazing balance that attracts large crowds.\nc. Together, these unique traditions build a colourful shared identity that strengthens ASEAN unity.\nd. In addition, bamboo dancing, where participants step rhythmically between moving bamboo poles, adds energy to regional festivals.\ne. Across ASEAN countries, local people celebrate major festivals with bright fireworks and traditional games like tug of war.", opts: { A: "e-d-b-a-c", B: "e-d-a-b-c", C: "e-b-a-d-c", D: "e-b-d-a-c" }, ans: "D" }
+        ],
+        part4: [
+          {
+            title: "Text Completion 1",
+            heading: "TIMOR-LESTE’S PATH TOWARD ASEAN INTEGRATION",
+            text: "Timor-Leste, which gained full independence in 2002, worked steadily for many years toward an ambitious regional goal: joining ASEAN as a full member. Achieving this long-term ambition, however, (36) ______. Preparing for full membership was complex because the admission process required agreement from all existing member states, stronger public institutions, and major upgrades to national infrastructure.\n\nThe wider regional situation also raised important practical questions across Southeast Asia. For many political observers, welcoming Timor-Leste into ASEAN was viewed as a very positive step, (37) ______. Integrating a young developing economy required careful planning, technical training, and long-term regional support; (38) ______ to meet every regional requirement.\n\nThrough active attendance at regional ASEAN summits, leadership training workshops, and youth exchange programmes, Timorese leaders built warm diplomatic friendships and proved their readiness to contribute. Closer regional integration offers clear long-term economic and social benefits, (39) ______. Working side by side as a united regional family, ASEAN member nations (40) ______ and shared economic growth across Southeast Asia.\n(Adapted from Tiếng Anh 11 Global Success, Unit 4 – Reading)",
+            questions: [
+              { num: 36, q: "Blank (36):", opts: { A: "presenting a very serious challenge", B: "it presented a serious challenge", C: "presented a very serious challenge", D: "to present a very serious challenge" }, ans: "C" },
+              { num: 37, q: "Blank (37):", opts: { A: "regional unity could be strengthened by it", B: "which strengthening regional unity over time", C: "that could strengthen regional unity further", D: "which could strengthen regional unity further" }, ans: "D" },
+              { num: 38, q: "Blank (38):", opts: { A: "nevertheless, Timor-Leste’s leaders remained fully determined", B: "therefore, Timor-Leste’s leaders remained far less determined", C: "moreover, Timor-Leste’s leaders were never fully determined", D: "consequently, Timor-Leste’s determined leaders rarely remained ready" }, ans: "A" },
+              { num: 39, q: "Blank (39):", opts: { A: "included wider trade and regional investment", B: "including wider trade and regional investment", C: "it includes wider trade and investment", D: "which including wider trade and investment" }, ans: "B" },
+              { num: 40, q: "Blank (40):", opts: { A: "can promote lasting peace, stability", B: "they can promote lasting peace", C: "promoting lasting peace and stability", D: "to promote lasting peace, stability" }, ans: "A" }
+            ]
+          },
+          {
+            title: "Text Completion 2",
+            heading: "VIET NAM’S ACTIVE ROLE IN ASEAN",
+            text: "Since officially joining ASEAN in 1995, Viet Nam has steadily expanded its regional cooperation across trade, education, tourism, and cultural exchange with all neighbouring member states. The country actively supports regional initiatives and youth programmes (41) ______ across Southeast Asia. Deeper regional economic integration brings clear practical advantages for local businesses, farmers, and skilled workers, (42) ______.\n\nMany Vietnamese companies now export fresh agricultural goods and modern industrial products smoothly under regional free trade agreements while sharing practical management skills and digital expertise with neighbours; (43) ______ across all member states. Through joint environmental conservation projects (44) ______, ASEAN member states work closely together to tackle urgent shared threats such as marine plastic waste, rapid forest loss, and severe climate change.\n\nYoung leaders, volunteers, and university students across the region also cooperate actively on digital innovation, green startups, and meaningful community service projects. Acting as energetic regional partners, (45) ______ to build a peaceful, prosperous, and united ASEAN community for future generations.\n(Adapted from Tiếng Anh 11 Global Success, Unit 4 – Looking Back)",
+            questions: [
+              { num: 41, q: "Blank (41):", opts: { A: "promoted peace and green growth", B: "that promote peace and green growth", C: "which promoting peace and growth", D: "they promote peace and green growth" }, ans: "B" },
+              { num: 42, q: "Blank (42):", opts: { A: "so living standards continue to rise", B: "living standards continue to rise fast", C: "despite living standards continue to rise", D: "or living standards continue to rise" }, ans: "A" },
+              { num: 43, q: "Blank (43):", opts: { A: "however, Viet Nam rarely hosts regional youth forums", B: "by contrast, regional youth forums rarely host Viet Nam", C: "otherwise, Viet Nam would never host regional youth forums", D: "in addition, Viet Nam regularly hosts regional youth forums" }, ans: "D" },
+              { num: 44, q: "Blank (44):", opts: { A: "funding by regional environmental groups", B: "are funded by regional environment groups", C: "funded by regional environmental groups", D: "which funding by regional environment groups" }, ans: "C" },
+              { num: 45, q: "Blank (45):", opts: { A: "hard work by these young citizens helps", B: "these young citizens are working very hard", C: "hard work from these young citizens continues", D: "their hard work helps these young citizens" }, ans: "B" }
+            ]
+          }
+        ],
+        part5: [
+          { num: 46, original: "She is keen on taking part in various traditional and cultural activities. (INTERESTED)", starter: "She", key: "She is interested in taking part in various traditional and cultural activities." },
+          { num: 47, original: "Joining ASEAN cultural exchange programmes requires students to participate in various activities. (INVOLVES)", starter: "Joining", key: "Joining ASEAN cultural exchange programmes involves participating in various activities." },
+          { num: 48, original: "Could you please support the community event that will take place next week? (MIND)", starter: "Would", key: "Would you mind supporting the community event that will take place next week?" },
+          { num: 49, original: "It is a wonderful experience to learn about the diverse cultures of ASEAN countries.", starter: "Learning", key: "Learning about the diverse cultures of ASEAN countries is a wonderful experience." },
+          { num: 50, original: "Young people in Viet Nam love to participate in youth leadership programmes organised by ASEAN. (ENJOY)", starter: "Young people", key: "Young people in Viet Nam enjoy participating in youth leadership programmes organised by ASEAN." }
+        ]
+      },
+      5: {
+        title: "UNIT 5: GLOBAL WARMING",
+        shortTitle: "Unit 5: Global Warming",
+        teacher: "Giáo viên soạn: Cô Mai Hồng Ngọc | Phản biện: Cô Nguyễn Thị Thanh Trúc",
+        part1: [
+          { num: 1, q: "The burning of ______ such as coal, oil, and natural gas is the primary cause of rising global temperatures.", opts: { A: "sea levels", B: "fossil fuels", C: "polar ice caps", D: "landfill sites" }, ans: "B" },
+          { num: 2, q: "Because energy from rain, waves, and wind is replaced naturally, these clean sources will never ______.", opts: { A: "cool down", B: "run out", C: "use up", D: "heat up" }, ans: "B" },
+          { num: 3, q: "Longer heatwaves, stronger storms, and frequent floods are among the most serious ______ of global warming.", opts: { A: "organisations", B: "solutions", C: "substances", D: "consequences" }, ans: "D" },
+          { num: 4, q: "Many countries are investing heavily in ______ energy sources like wind and sunlight to replace coal.", opts: { A: "renewable", B: "renewably", C: "renewal", D: "renew" }, ans: "A" },
+          { num: 5, q: "Tiny pieces of black dust known as ______ are produced when wood, crop waste, or coal is burnt.", opts: { A: "flood", B: "ice", C: "gas", D: "soot" }, ans: "D" },
+          { num: 6, q: "Carbon dioxide and other ______ pollutants act like the glass in a greenhouse, stopping heat from escaping.", opts: { A: "reliable", B: "annual", C: "heat-trapping", D: "soot-free" }, ans: "C" },
+          { num: 7, q: "______ is a powerful greenhouse gas mainly produced by farming activities, farm animals, and landfill waste.", opts: { A: "Oxygen", B: "Methane", C: "Sunlight", D: "Coal" }, ans: "B" },
+          { num: 8, q: "Many experts agree that heavy industry and transport are largely ______ for the rapid warming of our planet.", opts: { A: "response", B: "responsibly", C: "responsible", D: "responsibility" }, ans: "C" },
+          { num: 9, q: "______ the dangers of open waste burning, local residents decided to stop lighting fires in their gardens.", opts: { A: "Understanding", B: "Understand", C: "Understood", D: "Were understanding" }, ans: "A" },
+          { num: 10, q: "______ in huge amounts, carbon dioxide causes serious air pollution and speeds up climate change.", opts: { A: "Is produced", B: "Producing", C: "Produce", D: "Produced" }, ans: "D" },
+          { num: 11, q: "The students took part in the weekend green campaign, ______ over two hundred young trees along the riverbank.", opts: { A: "were planting", B: "planted", C: "plant", D: "planting" }, ans: "D" },
+          { num: 12, q: "______ by the sudden forest fire, many wild animals ran out of the woods to search for safety.", opts: { A: "Frightened", B: "Were frightened", C: "Frightening", D: "Frighten" }, ans: "A" },
+          { num: 13, q: "______ cool during extremely hot weather, farm animals can easily suffer from heat stress.", opts: { A: "Not to keep", B: "Didn’t keep", C: "Not kept", D: "Not keeping" }, ans: "C" },
+          { num: 14, q: "______ along the beach after the storm, the volunteers picked up dozens of bags of plastic litter.", opts: { A: "Was walking", B: "Walk", C: "Walking", D: "Walked" }, ans: "C" },
+          { num: 15, q: "______ enough information about global warming by their teacher, Mai and Nam started preparing their talk.", opts: { A: "Gave", B: "Given", C: "Give", D: "Giving" }, ans: "B" }
+        ],
+        part2: [
+          {
+            title: "Advertisement / Leaflet 1",
+            heading: "JOIN OUR GREEN FAIR: ACT FOR CLEANER AIR!\nSaturday | 8:00 AM – 11:30 AM | School Courtyard",
+            text: "Every year, household air pollution causes serious health problems for millions worldwide. Many families still depend on (16) ______ fuels like wood and coal for cooking and heating.\nTo protect everyone’s health and keep the air clean, local households should avoid (17) ______ old coal stoves in closed kitchens.\nVisit our school’s Green Fair this Saturday to learn simple ways to protect your family. Let’s (18) ______ to cleaner cooking methods and modern electric appliances today!",
+            questions: [
+              { num: 16, q: "Choose the option that best fits blank (16):", opts: { A: "annual", B: "solid", C: "reliable", D: "coastal" }, ans: "B" },
+              { num: 17, q: "Choose the option that best fits blank (17):", opts: { A: "to use", B: "used", C: "use", D: "using" }, ans: "D" },
+              { num: 18, q: "Choose the option that best fits blank (18):", opts: { A: "switch", B: "store", C: "ban", D: "trap" }, ans: "A" }
+            ]
+          },
+          {
+            title: "Advertisement / Leaflet 2",
+            heading: "YOUTH CLIMATE ACTION: SAVE OUR PLANET TODAY!\nTree-Planting Campaign | Register at Room 204 before Friday",
+            text: "Global temperatures are climbing faster than ever, causing polar ice caps to (19) ______ and sea levels to rise rapidly. One major reason is the destruction of natural forests that store carbon underground.\nOur Youth Climate Club is launching a tree-planting campaign this Sunday to reduce the greenhouse (20) ______ in our local.\nJoin us in planting native trees and raising awareness. Together, we can stop harmful gases (21) ______ warming our atmosphere further!",
+            questions: [
+              { num: 19, q: "Choose the option that best fits blank (19):", opts: { A: "escape", B: "store", C: "melt", D: "balance" }, ans: "C" },
+              { num: 20, q: "Choose the option that best fits blank (20):", opts: { A: "rhythm", B: "progress", C: "survey", D: "effect" }, ans: "D" },
+              { num: 21, q: "Choose the option that best fits blank (21):", opts: { A: "for", B: "with", C: "about", D: "from" }, ans: "D" }
+            ]
+          },
+          {
+            title: "Advertisement / Leaflet 3",
+            heading: "SMART FARMING FOR A GREENER TOMORROW\nFree Weekend Workshop | Contact: ecofarming.club@gmail.com",
+            text: "Agriculture provides our daily food, yet traditional farming practices can have a negative (22) ______ on the earth. For instance, flooded rice fields allow bacteria in the (23) ______ to produce harmful methane.\nJoin our free weekend workshop to discover greener techniques that help farmers meet these challenges.\nModern methods allow rice (24) ______ well in drier fields, save water, and produce healthier crops. Farmers and students are all welcome!",
+            questions: [
+              { num: 22, q: "Choose the option that best fits blank (22):", opts: { A: "impact", B: "survey", C: "balance", D: "slogan" }, ans: "A" },
+              { num: 23, q: "Choose the option that best fits blank (23):", opts: { A: "wood", B: "soil", C: "ice", D: "sky" }, ans: "B" },
+              { num: 24, q: "Choose the option that best fits blank (24):", opts: { A: "grown", B: "growing", C: "to grow", D: "grow" }, ans: "C" }
+            ]
+          }
+        ],
+        part3: [
+          { num: 25, q: "a. Lan: Oh, really? Why not? I just want to clear the garden quickly before it rains.\nb. Nam: Wait a minute, Lan! I wouldn’t burn that pile of dry leaves and plastic rubbish if I were you.\nc. Nam: I must warn you that open waste burning releases black carbon, which harms both our health and the environment.", opts: { A: "b-c-a", B: "b-a-c", C: "c-a-b", D: "a-b-c" }, ans: "B" },
+          { num: 26, q: "a. Minh: Still, I must warn you that even a tiny spark could start a dangerous forest fire and fill the air with soot.\nb. Minh: Watch out, Phong! You’re building that campfire too close to the dry bushes.\nc. Phong: Don’t worry, Minh. I’m being very careful, and we need it to stay warm tonight.", opts: { A: "b-a-c", B: "c-b-a", C: "a-c-b", D: "b-c-a" }, ans: "D" },
+          { num: 27, q: "a. Hoa: In my opinion, burning fossil fuels like coal, oil, and gas for energy is the most serious problem.\nb. Mark: That makes a lot of sense. Let’s include your points first and then talk about switching to renewable energy as a solution.\nc. Mark: Hoa, we’re preparing for our group discussion on global warming. Which human activity do you think is the main cause?\nd. Hoa: It releases lots of CO2, and this gas traps heat and warms the planet.\ne. Mark: Why do you think it’s worse than cutting down forests or raising farm animals?", opts: { A: "c-a-e-d-b", B: "c-a-b-d-e", C: "a-c-e-d-b", D: "c-d-e-a-b" }, ans: "A" },
+          { num: 28, q: "a. Tuan: That’s worrying. Doesn’t burning crop waste produce a lot of black carbon?\nb. Mai: Yes, I did. Some farmers are still burning crop waste to clear their land for the next planting season.\nc. Tuan: I didn’t know it was that harmful! Maybe our Youth Union should hand out leaflets encouraging farmers to reuse crop waste instead.\nd. Tuan: Did you see all that thick black smoke rising from the rice fields on the way to school this morning?\ne. Mai: Exactly. Even though black carbon stays in the air for only days or weeks, it warms the earth strongly and speeds up ice melting.", opts: { A: "d-e-a-b-c", B: "d-b-c-e-a", C: "d-b-a-e-c", D: "b-d-a-e-c" }, ans: "C" },
+          { num: 29, q: "a. David: Well, I used to ride a motorbike to school every day, releasing CO2 into the air. Now I cycle or take the bus instead.\nb. Linh: First, what daily activity did you use to do that might have increased your carbon footprint?\nc. Linh: Hi, David. Could you answer a few quick questions for our class survey on how local people limit global warming?\nd. Linh: That’s a great change! Cycling not only cuts down on harmful emissions but also keeps you fit.\ne. David: Sure, I’d be happy to help! What would you like to know?", opts: { A: "c-e-b-a-d", B: "c-e-d-a-b", C: "c-a-b-e-d", D: "e-c-b-a-d" }, ans: "A" },
+          { num: 30, q: "Dear Hoang,\na. At our class booth, we will hand out colourful leaflets explaining why everyone should stop burning household waste in open fires.\nb. I really hope you can come and join us in taking action for a cooler planet.\nc. I’m writing to invite you to our school’s annual Green Fair, which will take place next Saturday morning.\nd. Besides the leaflets, there will also be an exhibition showing how clean renewable energy can replace solid fuels like coal and wood.\ne. This year, our main theme is persuading students and local families to reduce black carbon emissions in daily life.\nBest wishes,\nTrang", opts: { A: "e-c-a-d-b", B: "c-e-a-d-b", C: "c-e-d-a-b", D: "c-a-e-d-b" }, ans: "B" },
+          { num: 31, q: "Hi Sarah,\na. Our classmates were especially surprised to learn that methane from farming and landfills warms the earth even faster than CO2.\nb. Yesterday, my partner and I finally gave our talk about the main goals of the UN Climate Change Conference, also known as COP.\nc. Thank you for your last email asking about my school presentation on climate change.\nd. Please write back soon and tell me what environmental projects students in your school are working on this term!\ne. We focused on four key targets, including limiting the global temperature rise to 1.5°C and ending deforestation around the world.\nWarm regards,\nHuy", opts: { A: "c-b-a-e-d", B: "c-e-b-a-d", C: "b-c-e-a-d", D: "c-b-e-a-d" }, ans: "D" },
+          { num: 32, q: "Dear Sir or Madam,\na. Not only does this smoke cause breathing problems for children and elderly residents, but it also contributes directly to global warming.\nb. I am writing as a Grade 11 student to express my concern about the growing problem of open waste burning in our neighbourhood.\nc. I hope the local council will consider this proposal and take prompt action to protect our community’s health and environment.\nd. Every weekend, a large amount of dry leaves and household rubbish is burnt in empty yards, releasing thick soot into the air.\ne. Therefore, I would like to suggest organising a weekly green-waste collection service so that residents have a safe alternative to burning rubbish.\nYours faithfully,\nNguyen Hoang Anh", opts: { A: "d-b-a-e-c", B: "b-a-d-e-c", C: "b-d-a-e-c", D: "b-d-e-a-c" }, ans: "C" },
+          { num: 33, q: "a. For example, several office workers who used to drive cars every day now cycle or take public transport to reduce their carbon footprint.\nb. Last month, my classmates and I carried out a survey to find out how families in our town try to limit global warming.\nc. Inspired by these positive results, our group decided to share the survey report with the whole school to encourage even more green actions.\nd. At first, we thought most people only cared about saving electricity at home by turning off unused lights.\ne. However, interviewing over fifty local residents showed us that many of them had already changed their daily travel habits as well.", opts: { A: "b-e-d-a-c", B: "b-d-a-e-c", C: "d-b-e-a-c", D: "b-d-e-a-c" }, ans: "D" },
+          { num: 34, q: "a. As a result, global temperatures continue to climb, causing polar ice caps to melt faster and sea levels to rise.\nb. Global warming refers to the gradual increase in the earth’s average temperature caused mainly by human activities.\nc. Acting like the glass walls of a greenhouse, these gases trap the sun’s heat and prevent it from escaping back into space.\nd. If we do not take urgent steps to cut these emissions, coastal communities worldwide will face more frequent and severe floods.\ne. When fossil fuels such as coal and oil are burnt for energy, they release huge amounts of heat-trapping gases into the atmosphere.", opts: { A: "e-b-c-a-d", B: "b-e-a-c-d", C: "b-e-c-a-d", D: "b-c-e-a-d" }, ans: "C" },
+          { num: 35, q: "a. Fortunately, scientists and farmers are now working together on smart solutions, from methane-catching cow masks to growing rice in drier fields.\nb. Raising billions of cows, goats, and sheep, for example, releases enormous quantities of methane into the atmosphere.\nc. While there is still a long way to go, these promising methods prove that we can produce enough food without overheating the earth.\nd. Although farming provides the food we eat every day, many agricultural activities have a strong warming effect on our planet.\ne. Similarly, traditional flooded rice fields create ideal conditions for soil bacteria to produce harmful greenhouse gases.", opts: { A: "d-b-e-a-c", B: "d-e-b-a-c", C: "b-d-e-a-c", D: "d-b-a-e-c" }, ans: "A" }
+        ],
+        part4: [
+          {
+            title: "Text Completion 1",
+            heading: "THE UN CLIMATE CHANGE CONFERENCE (COP)",
+            text: "Every year, world leaders, climate scientists, and national representatives gather at the UN Climate Change Conference, widely known as COP. First organised in 1994, this major international event (36) ______ to review past achievements and set urgent climate goals. One central target is to limit global warming to 1.5°C by cutting carbon dioxide emissions in half before 2030.\n\nTo achieve this ambitious global target, countries must reduce their heavy use of coal, (37) ______, and switch rapidly to clean renewable energy sources such as wind and solar power. Ending widespread deforestation around the world is equally vital because healthy natural forests absorb huge amounts of carbon dioxide from the air and store it safely underground; (38) ______ to fight global warming.\n\n(39) ______, methane is another major greenhouse gas that worries climate experts because it traps heat far more powerfully than carbon dioxide. (40) ______, world leaders must agree on strong actions today to protect future generations from severe climate disasters.\n(Adapted from Tiếng Anh 11 Global Success, Unit 5 – Reading)",
+            questions: [
+              { num: 36, q: "Blank (36):", opts: { A: "bringing over a hundred nations together", B: "brings over a hundred nations together", C: "which brings many nations together", D: "it brings many different nations together" }, ans: "B" },
+              { num: 37, q: "Blank (37):", opts: { A: "which is the dirtiest fossil fuel", B: "that is the dirtiest fossil fuel", C: "it is the dirtiest fossil fuel", D: "which are the dirtiest fossil fuels" }, ans: "A" },
+              { num: 38, q: "Blank (38):", opts: { A: "however, ending deforestation is rarely an effective solution", B: "instead, deforestation itself remains a very effective solution", C: "otherwise, an effective solution would end natural deforestation", D: "therefore, ending deforestation remains an effective solution" }, ans: "D" },
+              { num: 39, q: "Blank (39):", opts: { A: "Producing mainly by farming and landfill waste", B: "Farming and landfill waste mainly produce it", C: "Produced mainly by farming and landfill waste", D: "Because produced mainly from farming and waste" }, ans: "C" },
+              { num: 40, q: "Blank (40):", opts: { A: "Realising the serious risks of global warming", B: "Realised the serious risks of global warming", C: "Because realising the risks of global warming", D: "Global warming creates serious risks for everyone" }, ans: "A" }
+            ]
+          },
+          {
+            title: "Text Completion 2",
+            heading: "BLACK CARBON AND SAFER CLIMATE SOLUTIONS",
+            text: "Besides carbon dioxide and methane, black carbon is another dangerous air pollutant driving global warming around the world. Often called soot, it consists of tiny black dust particles produced when wood, coal, or crop waste is burnt. Unlike carbon dioxide, black carbon stays in the atmosphere for only a few days or weeks, (41) ______.\n\nTwo major human sources of soot are open waste burning on farms and indoor cooking with solid fuels. Tiny soot particles (42) ______ can easily enter human lungs and cause severe breathing illnesses. Smoke does not only harm city air; (43) ______ far from urban areas. When dark soot settles onto white snow and polar ice, it absorbs sunlight rather than reflecting it, (44) ______.\n\nFortunately, cutting black carbon emissions can slow global warming much faster than many other measures. Farmers can also help by adopting greener agricultural methods. Grown in drier fields rather than flooded ones, (45) ______. Combined with stopping open burning and switching to renewable energy, these practical steps promise a cleaner, cooler future.\n(Adapted from Tiếng Anh 11 Global Success, Unit 5 – Listening & Writing)",
+            questions: [
+              { num: 41, q: "Blank (41):", opts: { A: "the earth is warmed very rapidly by it", B: "so it warms the earth very rapidly", C: "for warming the earth very rapidly indeed", D: "but it warms the earth very rapidly" }, ans: "D" },
+              { num: 42, q: "Blank (42):", opts: { A: "released from indoor coal stoves", B: "releasing from indoor coal stoves", C: "are released from indoor stoves", D: "which release from indoor stoves" }, ans: "A" },
+              { num: 43, q: "Blank (43):", opts: { A: "however, black carbon rarely damages fragile polar ecosystems", B: "moreover, black carbon also damages fragile polar ecosystems", C: "therefore, fragile polar ecosystems easily damage black carbon", D: "otherwise, black carbon would protect fragile polar ecosystems" }, ans: "B" },
+              { num: 44, q: "Blank (44):", opts: { A: "it speeds up the melting of polar ice", B: "sped up the melting of polar ice caps", C: "to speed up the melting of polar ice", D: "speeding up the melting of polar ice" }, ans: "D" },
+              { num: 45, q: "Blank (45):", opts: { A: "far less methane gas is produced by rice", B: "farmers produce far less methane gas from rice", C: "rice crops produce far less methane gas", D: "methane gas production from rice crops falls" }, ans: "C" }
+            ]
+          }
+        ],
+        part5: [
+          { num: 46, original: "Because greenhouse gases trap too much of the sun’s heat, they make the earth hotter and hotter.", starter: "Trapping", key: "Trapping too much of the sun’s heat, greenhouse gases make the earth hotter and hotter." },
+          { num: 47, original: "If solid fuels like coal and wood are used for indoor cooking, they release harmful black carbon into the air.", starter: "Used", key: "Used for indoor cooking, solid fuels like coal and wood release harmful black carbon into the air." },
+          { num: 48, original: "Because many local families do not know about the health risks of soot, they still burn rubbish in open fires.", starter: "Not", key: "Not knowing about the health risks of soot, many local families still burn rubbish in open fires." },
+          { num: 49, original: "Many coastal residents were worried about rising sea levels, so they joined the local tree-planting project.", starter: "Worried", key: "Worried about rising sea levels, many coastal residents joined the local tree-planting project." },
+          { num: 50, original: "If forest fires are not controlled quickly, they can destroy thousands of hectares of trees and wildlife.", starter: "Not", key: "Not controlled quickly, forest fires can destroy thousands of hectares of trees and wildlife." }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let currentUnit = 1;
+    let currentSection = "all"; // "all" | "part1" | "part2" | "part3" | "part4" | "part5"
+    const state = {
+      1: { selected: {}, checked: {}, rewriteInputs: {}, rewriteResults: {} },
+      2: { selected: {}, checked: {}, rewriteInputs: {}, rewriteResults: {} },
+      3: { selected: {}, checked: {}, rewriteInputs: {}, rewriteResults: {} },
+      4: { selected: {}, checked: {}, rewriteInputs: {}, rewriteResults: {} },
+      5: { selected: {}, checked: {}, rewriteInputs: {}, rewriteResults: {} }
+    };
+
+    // Load saved API key if user set one
+    let userApiKey = localStorage.getItem("gemini_quiz_api_key") || "";
+
+    // Load progress from localStorage if available
+    try {
+      const saved = localStorage.getItem("l11_quiz_state_v1");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        [1, 2, 3, 4, 5].forEach(u => {
+          if (parsed[u]) {
+            state[u] = {
+              selected: parsed[u].selected || {},
+              checked: parsed[u].checked || {},
+              rewriteInputs: parsed[u].rewriteInputs || {},
+              rewriteResults: parsed[u].rewriteResults || {}
+            };
+          }
+        });
+      }
+    } catch (e) {
+      // Ignore storage errors
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("l11_quiz_state_v1", JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // UI RENDERING
+    // =========================================================================
+    function renderUnitTabs() {
+      document.querySelectorAll(".unit-tab").forEach(btn => {
+        const u = Number(btn.dataset.unit);
+        btn.textContent = QUIZ_DATA[u].shortTitle;
+        if (u === currentUnit) {
+          btn.className = "unit-tab px-4 py-2 rounded-xl text-sm font-semibold transition border border-indigo-600 bg-indigo-600 text-white shadow-sm";
+        } else {
+          btn.className = "unit-tab px-4 py-2 rounded-xl text-sm font-semibold transition border border-slate-200 bg-white text-slate-700 hover:bg-slate-50";
+        }
+      });
+    }
+
+    function renderSectionNav() {
+      const sections = [
+        { id: "all", label: "Tất cả phần" },
+        { id: "part1", label: "Phần I: Từ vựng & Ngữ pháp (1–15)" },
+        { id: "part2", label: "Phần II: Quảng cáo / Tờ rơi (16–24)" },
+        { id: "part3", label: "Phần III: Sắp xếp (25–35)" },
+        { id: "part4", label: "Phần IV: Điền đoạn văn (36–45)" },
+        { id: "part5", label: "Phần V: Rewrite + AI (46–50)" }
+      ];
+      const nav = document.getElementById("sectionNav");
+      nav.innerHTML = sections.map(s => `
+        <button data-section="${s.id}" class="section-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition border ${
+          currentSection === s.id
+            ? "bg-slate-900 text-white border-slate-900"
+            : "bg-white text-slate-600 border-slate-200 hover:bg-slate-100"
+        }">${s.label}</button>
+      `).join("");
+      nav.querySelectorAll(".section-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentSection = btn.dataset.section;
+          renderSectionNav();
+          renderQuiz();
+        });
+      });
+    }
+
+    function updateStats() {
+      const uState = state[currentUnit];
+      const unitObj = QUIZ_DATA[currentUnit];
+      const allMcq = [
+        ...unitObj.part1,
+        ...unitObj.part2.flatMap(g => g.questions),
+        ...unitObj.part3,
+        ...unitObj.part4.flatMap(g => g.questions)
+      ];
+      let checkedCount = 0;
+      let correctCount = 0;
+      allMcq.forEach(item => {
+        if (uState.checked[item.num]) {
+          checkedCount++;
+          if (uState.selected[item.num] === item.ans) correctCount++;
+        }
+      });
+      document.getElementById("scoreCorrect").textContent = correctCount;
+      document.getElementById("scoreChecked").textContent = checkedCount;
+      document.getElementById("progressText").textContent = `${checkedCount}/45`;
+      document.getElementById("progressBar").style.width = `${Math.round((checkedCount / 45) * 100)}%`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function renderMcqCard(item) {
+      const uState = state[currentUnit];
+      const selected = uState.selected[item.num];
+      const isChecked = !!uState.checked[item.num];
+      const isCorrect = isChecked && selected === item.ans;
+
+      const optionsHtml = ["A", "B", "C", "D"].map(letter => {
+        let styleClass = "border-slate-200 bg-white text-slate-800";
+        let badgeClass = "bg-slate-100 text-slate-700";
+
+        if (isChecked) {
+          if (letter === item.ans) {
+            styleClass = "border-emerald-500 bg-emerald-50 text-emerald-900 ring-1 ring-emerald-400";
+            badgeClass = "bg-emerald-600 text-white";
+          } else if (letter === selected && selected !== item.ans) {
+            styleClass = "border-rose-500 bg-rose-50 text-rose-900 ring-1 ring-rose-400";
+            badgeClass = "bg-rose-600 text-white";
+          } else {
+            styleClass = "border-slate-200 bg-slate-50 text-slate-400";
+          }
+        } else if (letter === selected) {
+          styleClass = "border-indigo-600 bg-indigo-50 text-indigo-900 ring-1 ring-indigo-500";
+          badgeClass = "bg-indigo-600 text-white";
+        }
+
+        return `
+          <button type="button"
+            data-q="${item.num}"
+            data-opt="${letter}"
+            class="opt-btn option-card ${isChecked ? "disabled" : ""} w-full text-left flex items-start gap-3 p-3 rounded-xl border ${styleClass}">
+            <span class="w-6 h-6 shrink-0 rounded-lg text-xs font-bold flex items-center justify-center ${badgeClass}">${letter}</span>
+            <span class="text-sm leading-snug pt-0.5">${escapeHtml(item.opts[letter])}</span>
+          </button>
+        `;
+      }).join("");
+
+      let feedbackHtml = "";
+      if (isChecked) {
+        if (isCorrect) {
+          feedbackHtml = `
+            <div class="mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center gap-2 fade-in">
+              <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span><strong>Chính xác!</strong> Đáp án đúng là <strong>${item.ans}. ${escapeHtml(item.opts[item.ans])}</strong></span>
+            </div>
+          `;
+        } else if (!selected) {
+          feedbackHtml = `
+            <div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm flex items-center gap-2 fade-in">
+              <svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Bạn chưa chọn đáp án. Đáp án chuẩn trong đề cương là <strong>${item.ans}. ${escapeHtml(item.opts[item.ans])}</strong></span>
+            </div>
+          `;
+        } else {
+          feedbackHtml = `
+            <div class="mt-3 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-center gap-2 fade-in">
+              <svg class="w-5 h-5 text-rose-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              <span><strong>Chưa đúng.</strong> Bạn chọn <strong>${selected}</strong>. Đáp án đúng là <strong>${item.ans}. ${escapeHtml(item.opts[item.ans])}</strong></span>
+            </div>
+          `;
+        }
+      }
+
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm" id="q-card-${item.num}">
+          <div class="flex items-start gap-2.5 mb-3">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold shrink-0">Q${item.num}</span>
+            <div class="text-sm sm:text-base font-medium text-slate-900 passage-box">${escapeHtml(item.q)}</div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${optionsHtml}
+          </div>
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <button type="button" data-check="${item.num}" class="check-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition ${
+              isChecked
+                ? "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                : "bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm"
+            }">
+              ${isChecked ? "Đã kiểm tra đáp án" : "Kiểm tra đáp án"}
+            </button>
+          </div>
+          ${feedbackHtml}
+        </div>
+      `;
+    }
+
+    function renderRewriteCard(item) {
+      const uState = state[currentUnit];
+      const userVal = uState.rewriteInputs[item.num] || "";
+      const res = uState.rewriteResults[item.num];
+
+      let resultHtml = "";
+      if (res) {
+        if (res.loading) {
+          resultHtml = `
+            <div class="mt-3 p-4 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800 text-sm flex items-center gap-3 fade-in">
+              <svg class="w-5 h-5 animate-spin text-indigo-600" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+              </svg>
+              <span>AI đang chấm bài viết lại câu của bạn...</span>
+            </div>
+          `;
+        } else {
+          const scoreColor = res.score >= 8
+            ? "bg-emerald-100 text-emerald-800 border-emerald-300"
+            : res.score >= 5
+              ? "bg-amber-100 text-amber-800 border-amber-300"
+              : "bg-rose-100 text-rose-800 border-rose-300";
+
+          resultHtml = `
+            <div class="mt-3 p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5 fade-in">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  Kết quả chấm (${escapeHtml(res.sourceLabel || "AI")})
+                </span>
+                <span class="px-3 py-1 rounded-full text-sm font-extrabold border ${scoreColor}">
+                  Điểm: ${res.score}/10
+                </span>
+              </div>
+              <p class="text-sm text-slate-800 leading-relaxed">
+                <strong>Nhận xét:</strong> ${escapeHtml(res.feedback)}
+              </p>
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-900">
+                <strong>Đáp án chuẩn từ đề cương:</strong><br/>
+                ${escapeHtml(item.key)}
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm" id="q-card-${item.num}">
+          <div class="flex items-start gap-2.5 mb-2">
+            <span class="px-2.5 py-1 rounded-lg bg-violet-700 text-white text-xs font-bold shrink-0">Q${item.num}</span>
+            <p class="text-sm sm:text-base font-medium text-slate-900">${escapeHtml(item.original)}</p>
+          </div>
+          <div class="mt-3 flex flex-col sm:flex-row sm:items-center gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <span class="text-sm font-semibold text-indigo-700 shrink-0">→ ${escapeHtml(item.starter)}</span>
+            <input type="text"
+              data-rewrite-input="${item.num}"
+              value="${escapeHtml(userVal)}"
+              placeholder="Nhập phần viết tiếp của câu..."
+              class="flex-1 bg-white px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" />
+          </div>
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <button type="button" data-grade="${item.num}" class="grade-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-violet-600 hover:bg-violet-700 text-white shadow-sm transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+              Chấm bằng AI
+            </button>
+          </div>
+          ${resultHtml}
+        </div>
+      `;
+    }
+
+    function renderQuiz() {
+      const unitObj = QUIZ_DATA[currentUnit];
+      const container = document.getElementById("quizContainer");
+      let html = `
+        <div class="bg-gradient-to-r from-indigo-600 to-violet-600 text-white rounded-2xl p-5 sm:p-6 shadow-md">
+          <h2 class="text-xl sm:text-2xl font-extrabold">${escapeHtml(unitObj.title)}</h2>
+          <p class="text-indigo-100 text-xs sm:text-sm mt-1">${escapeHtml(unitObj.teacher)}</p>
+        </div>
+      `;
+
+      // Part I
+      if (currentSection === "all" || currentSection === "part1") {
+        html += `
+          <section class="space-y-4">
+            <div class="border-l-4 border-indigo-600 pl-3">
+              <h3 class="text-lg font-bold text-slate-900">Phần I: Trắc nghiệm Từ vựng & Ngữ pháp (Q1–Q15)</h3>
+              <p class="text-xs sm:text-sm text-slate-500">Choose the answer A, B, C or D that best completes each of the following sentences.</p>
+            </div>
+            <div class="space-y-4">
+              ${unitObj.part1.map(renderMcqCard).join("")}
+            </div>
+          </section>
+        `;
+      }
+
+      // Part II
+      if (currentSection === "all" || currentSection === "part2") {
+        html += `
+          <section class="space-y-5">
+            <div class="border-l-4 border-sky-600 pl-3">
+              <h3 class="text-lg font-bold text-slate-900">Phần II: Điền từ vào Quảng cáo / Tờ rơi (Q16–Q24)</h3>
+              <p class="text-xs sm:text-sm text-slate-500">Read the following advertisement/leaflet and mark the letter A, B, C or D to indicate the option that best fits each of the numbered blanks.</p>
+            </div>
+            ${unitObj.part2.map(group => `
+              <div class="space-y-3">
+                <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 sm:p-5">
+                  <div class="text-xs font-bold uppercase tracking-wider text-sky-700 mb-1">${escapeHtml(group.title)}</div>
+                  <div class="font-bold text-slate-900 text-sm sm:text-base passage-box mb-2">${escapeHtml(group.heading)}</div>
+                  <div class="text-sm text-slate-700 passage-box">${escapeHtml(group.text)}</div>
+                </div>
+                <div class="space-y-4">
+                  ${group.questions.map(renderMcqCard).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </section>
+        `;
+      }
+
+      // Part III
+      if (currentSection === "all" || currentSection === "part3") {
+        html += `
+          <section class="space-y-4">
+            <div class="border-l-4 border-emerald-600 pl-3">
+              <h3 class="text-lg font-bold text-slate-900">Phần III: Sắp xếp hội thoại / đoạn văn (Q25–Q35)</h3>
+              <p class="text-xs sm:text-sm text-slate-500">Choose A, B, C or D that indicates the best arrangement of utterances or sentences to make a meaningful exchange or text.</p>
+            </div>
+            <div class="space-y-4">
+              ${unitObj.part3.map(renderMcqCard).join("")}
+            </div>
+          </section>
+        `;
+      }
+
+      // Part IV
+      if (currentSection === "all" || currentSection === "part4") {
+        html += `
+          <section class="space-y-5">
+            <div class="border-l-4 border-amber-600 pl-3">
+              <h3 class="text-lg font-bold text-slate-900">Phần IV: Điền từ vào đoạn văn (Q36–Q45)</h3>
+              <p class="text-xs sm:text-sm text-slate-500">Read the following passages and mark the letter A, B, C, or D to indicate the option that best fits each of the numbered blanks.</p>
+            </div>
+            ${unitObj.part4.map(group => `
+              <div class="space-y-3">
+                <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 sm:p-5">
+                  <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">${escapeHtml(group.title)}</div>
+                  <div class="font-bold text-slate-900 text-sm sm:text-base mb-2">${escapeHtml(group.heading)}</div>
+                  <div class="text-sm text-slate-800 passage-box">${escapeHtml(group.text)}</div>
+                </div>
+                <div class="space-y-4">
+                  ${group.questions.map(renderMcqCard).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </section>
+        `;
+      }
+
+      // Part V
+      if (currentSection === "all" || currentSection === "part5") {
+        html += `
+          <section class="space-y-4">
+            <div class="border-l-4 border-violet-600 pl-3">
+              <h3 class="text-lg font-bold text-slate-900">Phần V: Viết lại câu (Rewrite) có AI chấm điểm (Q46–Q50)</h3>
+              <p class="text-xs sm:text-sm text-slate-500">Viết tiếp câu sau từ gợi ý, sau đó bấm <strong>"Chấm bằng AI"</strong> để nhận điểm (0–10), nhận xét chi tiết và đáp án chuẩn.</p>
+            </div>
+            <div class="space-y-4">
+              ${unitObj.part5.map(renderRewriteCard).join("")}
+            </div>
+          </section>
+        `;
+      }
+
+      container.innerHTML = html;
+      attachCardListeners();
+      updateStats();
+    }
+
+    // =========================================================================
+    // EVENT HANDLERS
+    // =========================================================================
+    function attachCardListeners() {
+      // Option selection
+      document.querySelectorAll(".opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qNum = Number(btn.dataset.q);
+          if (state[currentUnit].checked[qNum]) return;
+          state[currentUnit].selected[qNum] = btn.dataset.opt;
+          saveState();
+          renderQuiz();
+        });
+      });
+
+      // Check answer button
+      document.querySelectorAll(".check-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qNum = Number(btn.dataset.check);
+          state[currentUnit].checked[qNum] = true;
+          saveState();
+          renderQuiz();
+        });
+      });
+
+      // Rewrite input
+      document.querySelectorAll("[data-rewrite-input]").forEach(input => {
+        input.addEventListener("input", () => {
+          const qNum = Number(input.dataset.rewriteInput);
+          state[currentUnit].rewriteInputs[qNum] = input.value;
+          saveState();
+        });
+      });
+
+      // AI Grade button
+      document.querySelectorAll(".grade-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qNum = Number(btn.dataset.grade);
+          gradeRewriteWithAI(qNum);
+        });
+      });
+    }
+
+    // =========================================================================
+    // AI GRADING (GEMINI API + SMART FALLBACK)
+    // =========================================================================
+    function normalizeText(str) {
+      return str.toLowerCase()
+        .replace(/[’']/g, "'")
+        .replace(/[^a-z0-9\s']/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function localSmartGrade(studentFull, officialKey) {
+      const sNorm = normalizeText(studentFull);
+      const kNorm = normalizeText(officialKey);
+
+      if (!sNorm) {
+        return { score: 0, feedback: "Bạn chưa nhập câu trả lời. Hãy điền phần viết lại rồi bấm chấm lại nhé!", sourceLabel: "Chấm nhanh" };
+      }
+
+      if (sNorm === kNorm) {
+        return { score: 10, feedback: "Xuất sắc! Câu viết lại của bạn hoàn toàn chính xác, đúng cấu trúc ngữ pháp và từ vựng theo đáp án chuẩn.", sourceLabel: "Chấm nhanh" };
+      }
+
+      // Handle alternative keys separated by "/"
+      const sWords = new Set(sNorm.split(" "));
+      const kWords = kNorm.split(" ").filter(w => w && w !== "or" && w !== "that");
+      let matches = 0;
+      kWords.forEach(w => { if (sWords.has(w)) matches++; });
+      const ratio = kWords.length ? matches / kWords.length : 0;
+      const score = Math.min(9, Math.max(1, Math.round(ratio * 10)));
+
+      let feedback = "";
+      if (score >= 8) {
+        feedback = "Rất tốt! Câu của bạn gần như chính xác hoàn toàn. Hãy đối chiếu nhẹ về thì, giới từ hoặc dấu câu với đáp án chuẩn bên dưới.";
+      } else if (score >= 5) {
+        feedback = "Khá ổn! Bạn đã nắm được một phần ý chính và từ khóa, nhưng vẫn còn thiếu hoặc sai một vài từ vựng/cấu trúc. Hãy xem đáp án chuẩn để hoàn thiện.";
+      } else {
+        feedback = "Cần cố gắng thêm! Câu của bạn còn khác khá nhiều so với cấu trúc chuẩn trong đề cương. Hãy xem kỹ đáp án chuẩn bên dưới và thử viết lại.";
+      }
+
+      return { score, feedback, sourceLabel: "So sánh thông minh (Offline)" };
+    }
+
+    async function gradeRewriteWithAI(qNum) {
+      const item = QUIZ_DATA[currentUnit].part5.find(x => x.num === qNum);
+      if (!item) return;
+
+      const userTail = (state[currentUnit].rewriteInputs[qNum] || "").trim();
+      const studentFull = `${item.starter} ${userTail}`.trim();
+
+      if (!userTail) {
+        state[currentUnit].rewriteResults[qNum] = {
+          score: 0,
+          feedback: "Bạn chưa nhập nội dung viết lại câu. Hãy điền đáp án vào ô trống trước khi bấm chấm điểm!",
+          sourceLabel: "Hệ thống"
+        };
+        renderQuiz();
+        return;
+      }
+
+      // Set loading state
+      state[currentUnit].rewriteResults[qNum] = { loading: true };
+      renderQuiz();
+
+      const apiKey = userApiKey || "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const prompt = `Bạn là giáo viên Tiếng Anh lớp 11 (chương trình Global Success). Hãy chấm bài viết lại câu (Rewrite) của học sinh dựa trên đáp án chuẩn.
+
+Câu gốc: ${item.original}
+Bắt đầu câu với: ${item.starter}
+Đáp án chuẩn trong đề cương: ${item.key}
+Câu trả lời của học sinh: ${studentFull}
+
+Hãy trả về JSON với đúng 2 trường:
+- score: số nguyên từ 0 đến 10 (10 là đúng hoàn toàn về nghĩa và ngữ pháp, chấp nhận các cách diễn đạt tương đương hợp lý)
+- feedback: nhận xét ngắn gọn, rõ ràng bằng tiếng Việt (chỉ ra lỗi ngữ pháp, từ vựng, chính tả nếu có, hoặc khen ngợi nếu đúng).`;
+
+      const payload = {
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              score: { type: "INTEGER" },
+              feedback: { type: "STRING" }
+            },
+            required: ["score", "feedback"]
+          }
+        }
+      };
+
+      try {
+        const response = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!text) throw new Error("Empty response");
+
+        const parsed = JSON.parse(text);
+        state[currentUnit].rewriteResults[qNum] = {
+          score: Math.max(0, Math.min(10, Number(parsed.score) || 0)),
+          feedback: parsed.feedback || "Đã chấm xong.",
+          sourceLabel: "Gemini AI"
+        };
+      } catch (err) {
+        // Fallback to local smart comparison so the user always gets feedback
+        state[currentUnit].rewriteResults[qNum] = localSmartGrade(studentFull, item.key);
+      }
+
+      saveState();
+      renderQuiz();
+    }
+
+    // =========================================================================
+    // INIT & GLOBAL CONTROLS
+    // =========================================================================
+    document.querySelectorAll(".unit-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentUnit = Number(btn.dataset.unit);
+        currentSection = "all";
+        renderUnitTabs();
+        renderSectionNav();
+        renderQuiz();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    // Settings modal
+    const settingsModal = document.getElementById("settingsModal");
+    const apiKeyInput = document.getElementById("apiKeyInput");
+    document.getElementById("openSettingsBtn").addEventListener("click", () => {
+      apiKeyInput.value = userApiKey;
+      settingsModal.classList.remove("hidden");
+    });
+    document.getElementById("closeSettingsBtn").addEventListener("click", () => {
+      settingsModal.classList.add("hidden");
+    });
+    document.getElementById("saveApiKeyBtn").addEventListener("click", () => {
+      userApiKey = apiKeyInput.value.trim();
+      localStorage.setItem("gemini_quiz_api_key", userApiKey);
+      settingsModal.classList.add("hidden");
+    });
+    document.getElementById("clearApiKeyBtn").addEventListener("click", () => {
+      userApiKey = "";
+      apiKeyInput.value = "";
+      localStorage.removeItem("gemini_quiz_api_key");
+      settingsModal.classList.add("hidden");
+    });
+
+    // Confirm reset modal
+    const confirmModal = document.getElementById("confirmModal");
+    document.getElementById("resetUnitBtn").addEventListener("click", () => {
+      document.getElementById("confirmMessage").textContent = `Bạn có chắc muốn xóa toàn bộ đáp án đã chọn và kết quả ở ${QUIZ_DATA[currentUnit].shortTitle} không?`;
+      confirmModal.classList.remove("hidden");
+    });
+    document.getElementById("cancelConfirmBtn").addEventListener("click", () => {
+      confirmModal.classList.add("hidden");
+    });
+    document.getElementById("acceptConfirmBtn").addEventListener("click", () => {
+      state[currentUnit] = { selected: {}, checked: {}, rewriteInputs: {}, rewriteResults: {} };
+      saveState();
+      confirmModal.classList.add("hidden");
+      renderQuiz();
+    });
+
+    // Initial render
+    renderUnitTabs();
+    renderSectionNav();
+    renderQuiz();
+  </script>
+</body>
+</html>
